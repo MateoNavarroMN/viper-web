@@ -14,7 +14,7 @@ import FilaMovimiento, { COLUMNAS_MOVIMIENTO } from './FilaMovimiento'
 import RegistrarMovimiento from './RegistrarMovimiento'
 import ResumenCaja from './ResumenCaja'
 
-const TAMANIO = 20
+const TAMANIO = 15
 
 // Pestaña «Movimientos»: lo que entró y salió de la caja en un día (hoy, si no se elige otro), con los totales, filtros y el
 // detalle de cada movimiento. Los filtros viven en la URL (?fecha=&tipo=&concepto=&metodo=&pagina=).
@@ -143,7 +143,7 @@ export default function Movimientos() {
             </div>
           ) : (
             <div className="flex flex-col gap-3">
-              {datos.totalPaginas > 1 && <Paginacion pagina={pagina} totalPaginas={datos.totalPaginas} onCambiar={(n) => actualizar({ pagina: String(n) })} etiqueta="Paginación superior" />}
+              <Paginacion posicion="arriba" pagina={pagina} totalPaginas={datos.totalPaginas} onCambiar={(n) => actualizar({ pagina: String(n) })} />
               <div className={`hidden md:grid ${COLUMNAS_MOVIMIENTO} gap-x-4 px-6 text-xs font-bold uppercase tracking-wide text-texto-suave`}>
                 <span>Hora</span>
                 <span>Movimiento</span>
@@ -160,7 +160,7 @@ export default function Movimientos() {
                 pagina={pagina}
                 totalPaginas={datos.totalPaginas}
                 onCambiar={(n) => actualizar({ pagina: String(n) })}
-                resumen={`Mostrando ${datos.movimientos.length} de ${datos.total} ${datos.total === 1 ? 'movimiento' : 'movimientos'}`}
+                total={datos.total} enPagina={datos.movimientos.length} unidad={['movimiento', 'movimientos']}
                 className="mt-2"
               />
             </div>

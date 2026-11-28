@@ -310,30 +310,30 @@ export default function GestionTorneos() {
         )
       ) : (
         <div className="@container">
-          {totalPaginas > 1 && <Paginacion className="mb-4" pagina={pagina} totalPaginas={totalPaginas} onCambiar={(n) => actualizar({ pagina: String(n) })} etiqueta="Paginación superior" />}
-        <div className={`lg:@2xl:bg-panel lg:@2xl:border lg:@2xl:border-gray-800 lg:@2xl:rounded-2xl transition-opacity ${cargando ? 'opacity-60' : ''}`} aria-busy={cargando}>
-          <div className={`hidden lg:@2xl:grid ${COLUMNAS} gap-x-4 px-6 py-4 border-b border-gray-800 text-xs font-semibold uppercase tracking-wide text-texto-suave`}>
-            <span>Evento</span>
-            <span className="hidden @4xl:block">Formato</span>
-            <span>Fechas</span>
-            <span>Inscriptos</span>
-            <span className="hidden @4xl:block">Precio</span>
-            <span>Estado</span>
-          </div>
-          <ul className="flex flex-col gap-4 lg:@2xl:gap-0">
-            {visibles.map((torneo) => (
-              <FilaTorneo key={torneo.id} torneo={torneo} onAccion={abrirAccion} />
-            ))}
-          </ul>
+          <Paginacion posicion="arriba" pagina={pagina} totalPaginas={totalPaginas} onCambiar={(n) => actualizar({ pagina: String(n) })} />
+          <div className={`lg:@2xl:bg-panel lg:@2xl:border lg:@2xl:border-gray-800 lg:@2xl:rounded-2xl transition-opacity ${cargando ? 'opacity-60' : ''}`} aria-busy={cargando}>
+            <div className={`hidden lg:@2xl:grid ${COLUMNAS} gap-x-4 px-6 py-4 border-b border-gray-800 text-xs font-semibold uppercase tracking-wide text-texto-suave`}>
+              <span>Evento</span>
+              <span className="hidden @4xl:block">Formato</span>
+              <span>Fechas</span>
+              <span>Inscriptos</span>
+              <span className="hidden @4xl:block">Precio</span>
+              <span>Estado</span>
+            </div>
+            <ul className="flex flex-col gap-4 lg:@2xl:gap-0">
+              {visibles.map((torneo) => (
+                <FilaTorneo key={torneo.id} torneo={torneo} onAccion={abrirAccion} />
+              ))}
+            </ul>
 
-          <Paginacion
-            pagina={pagina}
-            totalPaginas={totalPaginas}
-            onCambiar={(n) => actualizar({ pagina: String(n) })}
-            resumen={`${desde + 1}–${desde + visibles.length} de ${filtrados.length}`}
-            className="mt-4 lg:@2xl:mt-0 lg:@2xl:px-6 lg:@2xl:py-4 lg:@2xl:border-t lg:@2xl:border-gray-800"
-          />
-        </div>
+            <Paginacion
+              pagina={pagina}
+              totalPaginas={totalPaginas}
+              onCambiar={(n) => actualizar({ pagina: String(n) })}
+              resumen={`${desde + 1}–${desde + visibles.length} de ${filtrados.length}`}
+              className="mt-4 lg:@2xl:mt-0 lg:@2xl:px-6 lg:@2xl:py-4 lg:@2xl:border-t lg:@2xl:border-gray-800"
+            />
+          </div>
         </div>
       )}
 

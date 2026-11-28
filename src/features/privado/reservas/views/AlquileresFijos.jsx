@@ -102,13 +102,15 @@ export default function AlquileresFijos() {
       Nuevo alquiler fijo
     </Link>
   )
-  const control = (etiqueta, abajo) => (
+  const control = (posicion) => (
     <Paginacion
+      posicion={posicion}
       pagina={pagina}
       totalPaginas={datos.totalPaginas}
+      total={datos.total}
+      enPagina={datos.contratos.length}
+      unidad={['contrato', 'contratos']}
       onCambiar={(n) => cambiar({ pagina: n > 1 ? String(n) : '' })}
-      etiqueta={etiqueta}
-      resumen={abajo ? `Mostrando ${datos.contratos.length} de ${datos.total} ${datos.total === 1 ? 'contrato' : 'contratos'}` : null}
     />
   )
 
@@ -167,7 +169,7 @@ export default function AlquileresFijos() {
 
       {datos && datos.contratos.length > 0 && (
         <div className={`flex flex-col gap-3 transition-opacity ${cargando ? 'opacity-60' : ''}`} aria-busy={cargando}>
-          {datos.totalPaginas > 1 && control('Paginación superior', false)}
+          {control('arriba')}
           <div className={`hidden md:grid ${COLUMNAS} gap-x-4 px-6 text-xs font-bold uppercase tracking-wide text-texto-suave`}>
             <span>Cancha</span>
             <span>Día y horario</span>
@@ -178,7 +180,7 @@ export default function AlquileresFijos() {
           <ul className="flex flex-col gap-3">
             {datos.contratos.map((contrato) => <FilaContrato key={contrato.id} contrato={contrato} />)}
           </ul>
-          {control('Paginación', true)}
+          {control('abajo')}
         </div>
       )}
     </div>

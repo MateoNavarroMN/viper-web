@@ -194,7 +194,7 @@ export default function ListadoUsuarios() {
         <SinResultados hayFiltros={hayFiltros} onLimpiar={limpiarFiltros} />
       ) : (
         <div className={`flex flex-col gap-3 transition-opacity ${cargando ? 'opacity-60' : ''}`} aria-busy={cargando}>
-          {datos.totalPaginas > 1 && <Paginacion pagina={pagina} totalPaginas={datos.totalPaginas} onCambiar={(n) => actualizar({ pagina: String(n) })} etiqueta="Paginación superior" />}
+          <Paginacion posicion="arriba" pagina={pagina} totalPaginas={datos.totalPaginas} onCambiar={(n) => actualizar({ pagina: String(n) })} />
           <div className="hidden md:grid grid-cols-[minmax(0,1fr)_12rem_10rem_2rem] gap-x-4 px-6 text-xs font-bold uppercase tracking-wide text-texto-suave">
             <span>Usuario</span>
             <span>Rol</span>
@@ -210,7 +210,7 @@ export default function ListadoUsuarios() {
             pagina={pagina}
             totalPaginas={datos.totalPaginas}
             onCambiar={(n) => actualizar({ pagina: String(n) })}
-            resumen={`Mostrando ${datos.usuarios.length} de ${datos.total} ${datos.total === 1 ? 'usuario' : 'usuarios'}`}
+            total={datos.total} enPagina={datos.usuarios.length} unidad={['usuario', 'usuarios']}
             className="mt-2"
           />
         </div>

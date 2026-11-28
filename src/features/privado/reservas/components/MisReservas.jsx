@@ -39,15 +39,14 @@ export default function MisReservas({ onVerGrilla, acciones }) {
   }
 
   const proximas = vista === 'proximas'
-  const control = (etiqueta, abajo) => (
+  const control = (posicion) => (
     <Paginacion
-      etiqueta={etiqueta}
+      posicion={posicion}
       pagina={datos.pagina}
       totalPaginas={datos.totalPaginas}
       total={datos.total}
       enPagina={datos.reservas.length}
-      unidad="reservas"
-      compacto={!abajo}
+      unidad={['reserva', 'reservas']}
       onCambiar={(p) => cambiar({ pagina: p === 1 ? '' : String(p) })}
     />
   )
@@ -69,7 +68,7 @@ export default function MisReservas({ onVerGrilla, acciones }) {
             </button>
           ))}
         </div>
-        {datos && datos.total > 0 && control('Paginación superior de reservas', false)}
+        {datos && datos.total > 0 && control('arriba')}
       </div>
 
       {resultado && <Alert variante={resultado.variante}>{resultado.mensaje}</Alert>}
@@ -105,7 +104,7 @@ export default function MisReservas({ onVerGrilla, acciones }) {
               />
             ))}
           </div>
-          {control('Paginación de reservas', true)}
+          {control('abajo')}
         </>
       )}
 
