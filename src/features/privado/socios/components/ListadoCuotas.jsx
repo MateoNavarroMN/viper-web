@@ -256,7 +256,7 @@ export default function ListadoCuotas() {
               <span className="font-semibold text-texto tabular-nums">$ {escribirPrecio(Number(datos.totalPendiente))}</span>
             </p>
           </div>
-          {datos.totalPaginas > 1 && <Paginacion pagina={pagina} totalPaginas={datos.totalPaginas} onCambiar={(n) => actualizar({ pagina: String(n) })} etiqueta="Paginación superior" />}
+          <Paginacion posicion="arriba" pagina={pagina} totalPaginas={datos.totalPaginas} onCambiar={(n) => actualizar({ pagina: String(n) })} />
           <div className={`hidden md:grid ${COLUMNAS} gap-x-4 px-6 text-xs font-bold uppercase tracking-wide text-texto-suave`}>
             <span>Socio</span>
             <span>Período</span>
@@ -275,7 +275,7 @@ export default function ListadoCuotas() {
             pagina={pagina}
             totalPaginas={datos.totalPaginas}
             onCambiar={(n) => actualizar({ pagina: String(n) })}
-            resumen={`Mostrando ${datos.cuotas.length} de ${datos.total} ${datos.total === 1 ? 'cuota' : 'cuotas'}`}
+            total={datos.total} enPagina={datos.cuotas.length} unidad={['cuota', 'cuotas']}
             className="mt-2"
           />
         </div>

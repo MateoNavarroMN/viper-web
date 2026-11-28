@@ -30,13 +30,14 @@ export default function DetalleRubro({ rubro, desde, hasta, onVolver }) {
 
   const esIngreso = datos ? datos.totales.ingresos > 0 || datos.totales.egresos === 0 : true
   const total = datos ? (esIngreso ? datos.totales.ingresos : datos.totales.egresos) : 0
-  const paginacion = (etiqueta) => datos && (
+  const paginacion = (posicion) => datos && (
     <Paginacion
+      posicion={posicion}
       pagina={datos.pagina}
       totalPaginas={datos.totalPaginas}
+      total={datos.total}
+      unidad={['movimiento', 'movimientos']}
       onCambiar={setPagina}
-      etiqueta={etiqueta}
-      resumen={`${datos.total} ${datos.total === 1 ? 'movimiento' : 'movimientos'}`}
     />
   )
 
@@ -73,9 +74,9 @@ export default function DetalleRubro({ rubro, desde, hasta, onVolver }) {
                 <Button variante="neutro" onClick={reintentar} className="ml-2">Reintentar</Button>
               </Alert>
             )}
-            {paginacion('Paginación de los movimientos, arriba')}
+            {paginacion('arriba')}
             <Table columnas={COLUMNAS} filas={datos.movimientos} />
-            {paginacion('Paginación de los movimientos, abajo')}
+            {paginacion('abajo')}
           </div>
         )
       )}

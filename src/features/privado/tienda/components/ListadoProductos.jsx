@@ -225,7 +225,7 @@ export default function ListadoProductos() {
         <SinResultadosProductos hayFiltros={hayFiltros} onLimpiar={limpiarFiltros} accion={botonNuevo} />
       ) : (
         <div className={`flex flex-col gap-3 transition-opacity ${cargando ? 'opacity-60' : ''}`} aria-busy={cargando}>
-          {datos.totalPaginas > 1 && <Paginacion pagina={pagina} totalPaginas={datos.totalPaginas} onCambiar={(n) => actualizar({ pagina: String(n) })} etiqueta="Paginación superior" />}
+          <Paginacion posicion="arriba" pagina={pagina} totalPaginas={datos.totalPaginas} onCambiar={(n) => actualizar({ pagina: String(n) })} />
           <div className={`hidden md:grid ${COLUMNAS} gap-x-4 px-6 text-xs font-bold uppercase tracking-wide text-texto-suave`}>
             <span>Producto</span>
             <span>Categoría</span>
@@ -245,7 +245,7 @@ export default function ListadoProductos() {
             pagina={pagina}
             totalPaginas={datos.totalPaginas}
             onCambiar={(n) => actualizar({ pagina: String(n) })}
-            resumen={`Mostrando ${datos.productos.length} de ${datos.total} ${datos.total === 1 ? 'producto' : 'productos'}`}
+            total={datos.total} enPagina={datos.productos.length} unidad={['producto', 'productos']}
             className="mt-2"
           />
         </div>

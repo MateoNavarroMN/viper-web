@@ -12,7 +12,7 @@ import { OPCIONES_ESTADO_CIERRE } from '../caja'
 import DetalleCierre from './DetalleCierre'
 import FilaCierre, { COLUMNAS_CIERRE } from './FilaCierre'
 
-const TAMANIO = 20
+const TAMANIO = 15
 const FECHA_VALIDA = /^\d{4}-\d{2}-\d{2}$/
 
 // Pestaña «Historial»: los cierres de caja, del más reciente al más antiguo, con filtros por fechas y estado y el detalle de cada
@@ -107,7 +107,7 @@ export default function Historial() {
             </div>
           ) : (
             <>
-              {datos.totalPaginas > 1 && <Paginacion pagina={pagina} totalPaginas={datos.totalPaginas} onCambiar={(n) => actualizar({ pagina: String(n) })} etiqueta="Paginación superior" />}
+              <Paginacion posicion="arriba" pagina={pagina} totalPaginas={datos.totalPaginas} onCambiar={(n) => actualizar({ pagina: String(n) })} />
               <div className={`hidden md:grid ${COLUMNAS_CIERRE} gap-x-4 px-6 text-xs font-bold uppercase tracking-wide text-texto-suave`}>
                 <span>Fecha</span>
                 <span>Responsable</span>
@@ -124,7 +124,7 @@ export default function Historial() {
                 pagina={pagina}
                 totalPaginas={datos.totalPaginas}
                 onCambiar={(n) => actualizar({ pagina: String(n) })}
-                resumen={`Mostrando ${datos.cierres.length} de ${datos.total} ${datos.total === 1 ? 'cierre' : 'cierres'}`}
+                total={datos.total} enPagina={datos.cierres.length} unidad={['cierre', 'cierres']}
                 className="mt-2"
               />
             </>
