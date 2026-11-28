@@ -5,7 +5,9 @@ import Button from '../../../../shared/components/Button'
 import EmptyState from '../../../../shared/components/EmptyState'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import Spinner from '../../../../shared/components/Spinner'
+import { useToast } from '../../../../shared/hooks/useToast'
 import PantallaDePago from '../../pagos/components/PantallaDePago'
+import CancelarInscripcion from '../components/CancelarInscripcion'
 import { ETIQUETA_DISCIPLINA, fechaHora, precio } from '../torneos'
 import { useInscripcionAPagar } from '../useInscripcionAPagar'
 
@@ -27,7 +29,9 @@ const motivoNoPagable = (inscripcion, torneo, ahora) => {
 export default function PagarInscripcion() {
   const { inscripcionId } = useParams()
   const navigate = useNavigate()
+  const { mostrarToast } = useToast()
   const [ahora] = useState(() => Date.now())
+  const [cancelando, setCancelando] = useState(false)
   const valido = REGEX_ID.test(inscripcionId ?? '')
   const { cargando, error, noExiste, inscripcion, torneo, reintentar } = useInscripcionAPagar(valido ? inscripcionId : '')
   const volver = () => navigate(MIS_INSCRIPCIONES)
@@ -51,7 +55,11 @@ export default function PagarInscripcion() {
   if (i.pareja) lineas.push(`Con ${i.pareja.nombre} ${i.pareja.apellido}`)
   if (i.estadoPago === 'PENDIENTE' && i.estado === 'ACTIVA' && i.venceEn) lineas.push(`Tu cupo está reservado hasta el ${fechaHora(i.venceEn)}`)
 
+  const motivo = motivoNoPagable(i, torneo, ahora)
+  const puedeCancelar = !motivo && ['INSCRIPCIONES_ABIERTAS', 'INSCRIPCIONES_CERRADAS'].includes(torneo.estado)
+
   return (
+    <>
     <PantallaDePago
       concepto="INSCRIPCION"
       origenId={i.id}
@@ -70,7 +78,24 @@ export default function PagarInscripcion() {
         { titulo: 'Torneo', valor: torneo.nombre },
         { titulo: 'Categoría', valor: i.torneo.categoria },
       ]}
-      motivo={motivoNoPagable(i, torneo, ahora)}
+      motivo={motivo}
+      cancelar={puedeCancelar ? { texto: 'Cancelar inscripción', ayuda: '¿No vas a pagar? Cancelá la inscripción y dejá libre tu lugar.', onClick: () => setCancelando(true) } : undefined}
     />
+    {cancelando && (
+      <CancelarInscripcion
+        inscripcion={{ id: i.id, torneo: { nombre: torneo.nombre } }}
+        onCerrar={() => setCancelando(false)}
+        onCancelada={(r) => {
+          mostrarToast(r.mensaje)
+          volver()
+        }}
+        onRechazada={(mensaje) => {
+          setCancelando(false)
+          mostrarToast(mensaje, 'advertencia')
+          volver()
+        }}
+      />
+    )}
+    </>
   )
 }

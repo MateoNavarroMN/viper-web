@@ -100,6 +100,7 @@ export default function MisReservas({ onVerGrilla, acciones }) {
               <TarjetaReserva
                 key={r.id}
                 reserva={r}
+                conAcciones={proximas && ['PENDIENTE', 'CONFIRMADA'].includes(r.estado)}
                 acciones={{ ...acciones, cancelar: setCancelando, modificarHorario: setModificando, pagar: (r) => navigate(`/portal/reservas/${r.id}/pagar`) }}
               />
             ))}
