@@ -8,7 +8,7 @@ import BottomSheet from '../../../../shared/components/BottomSheet'
 import Button from '../../../../shared/components/Button'
 import ConfirmDialog from '../../../../shared/components/ConfirmDialog'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useMediaQuery } from '../../../../shared/hooks/useMediaQuery'
 import { useToast } from '../../../../shared/hooks/useToast'
 import { ETIQUETA_ROL, VARIANTE_ROL } from '../../auth/permisos'
@@ -133,9 +133,7 @@ export default function DetalleUsuario() {
 
   if (cargando && !usuario) {
     return (
-      <div className="py-24 flex justify-center">
-        <Spinner texto="Cargando usuario" />
-      </div>
+      <Cargando texto="Cargando usuario" variante="detalle" />
     )
   }
 

@@ -4,7 +4,7 @@ import Alert from '../../../../shared/components/Alert'
 import BottomSheet from '../../../../shared/components/BottomSheet'
 import Button from '../../../../shared/components/Button'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { ETIQUETA_CONCEPTO, ETIQUETA_METODO_PAGO, fechaYHora, importe, importeConSigno } from '../caja'
 import FormularioAnulacion from './FormularioAnulacion'
 
@@ -126,9 +126,7 @@ export default function DetalleMovimiento({ id, onCerrar, onCambio }) {
   return (
     <BottomSheet abierto titulo={anulando ? 'Anular movimiento' : 'Detalle del movimiento'} onCerrar={onCerrar}>
       {cargando ? (
-        <div className="py-10 flex justify-center">
-          <Spinner texto="Cargando el movimiento" />
-        </div>
+        <Cargando texto="Cargando el movimiento" variante="detalle" />
       ) : respuesta.error ? (
         <div className="flex flex-col gap-4">
           <Alert variante="error" titulo="No pudimos cargar el movimiento">

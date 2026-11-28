@@ -2,7 +2,7 @@ import { useCallback, useEffect, useState } from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { get } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import Tabs from '../../../../shared/components/Tabs'
 import HistorialRegla from '../components/HistorialRegla'
 import { PESTANAS, disciplinaDe } from '../ranking'
@@ -84,9 +84,7 @@ export default function ReglasPuntuacion() {
           </button>
         </Alert>
       ) : !reglas ? (
-        <div className="py-16 flex justify-center">
-          <Spinner texto="Cargando reglas" />
-        </div>
+        <Cargando texto="Cargando reglas" />
       ) : reglas.length === 0 ? (
         <Alert variante="advertencia">Todavía no hay reglas cargadas para esta disciplina.</Alert>
       ) : (

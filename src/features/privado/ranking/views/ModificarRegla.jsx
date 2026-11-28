@@ -6,7 +6,7 @@ import Button from '../../../../shared/components/Button'
 import ConfirmDialog from '../../../../shared/components/ConfirmDialog'
 import FormField from '../../../../shared/components/FormField'
 import Input from '../../../../shared/components/Input'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import { DISCIPLINAS } from '../ranking'
 import { RUTA_REGLAS, fechaCorta, hoyEnCordoba, nombreInstancia, puntosLargo, validarPuntos } from '../reglas'
@@ -143,9 +143,7 @@ export default function ModificarRegla() {
           </button>
         </Alert>
       ) : !regla ? (
-        <div className="py-16 flex justify-center">
-          <Spinner texto="Cargando regla" />
-        </div>
+        <Cargando texto="Cargando regla" variante="detalle" />
       ) : (
         <form
           noValidate

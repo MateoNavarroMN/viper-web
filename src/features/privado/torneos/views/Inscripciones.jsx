@@ -6,7 +6,7 @@ import Button from '../../../../shared/components/Button'
 import EmptyState from '../../../../shared/components/EmptyState'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import Select from '../../../../shared/components/Select'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import ToggleVista from '../../../../shared/components/ToggleVista'
 import { useVistaGuardada } from '../../../../shared/hooks/useVistaGuardada'
 import { ETIQUETA_DISCIPLINA, normalizar, rangoFechas } from '../torneos'
@@ -148,9 +148,7 @@ export default function Inscripciones() {
           <button type="button" onClick={recargar} className="underline font-semibold cursor-pointer">Reintentar</button>
         </Alert>
       ) : !torneos ? (
-        <div className="py-16 flex justify-center">
-          <Spinner texto="Cargando torneos" />
-        </div>
+        <Cargando texto="Cargando torneos" variante="detalle" />
       ) : torneos.length === 0 ? (
         <EmptyState titulo="No hay torneos con inscripciones" descripcion="Cuando el Organizador abra las inscripciones de un torneo, lo vas a ver acá." />
       ) : visibles.length === 0 ? (

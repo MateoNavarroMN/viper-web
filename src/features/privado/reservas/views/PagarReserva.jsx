@@ -4,7 +4,7 @@ import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
 import EmptyState from '../../../../shared/components/EmptyState'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import PantallaDePago from '../../pagos/components/PantallaDePago'
 import { ETIQUETA_DISCIPLINA, fechaLarga, precio } from '../../torneos/torneos'
@@ -41,7 +41,7 @@ export default function PagarReserva() {
   if (!valido || noExiste) {
     return <EmptyState titulo="No encontramos esa reserva" descripcion="Revisá tus reservas para elegir cuál pagar." accion={<Button onClick={volver}>Ir a mis reservas</Button>} />
   }
-  if (cargando) return <div className="py-16 flex justify-center"><Spinner texto="Cargando la reserva" /></div>
+  if (cargando) return <Cargando texto="Cargando la reserva" />
   if (error) {
     return (
       <Alert variante="error" titulo="No pudimos cargar la reserva">
@@ -77,7 +77,7 @@ export default function PagarReserva() {
           { titulo: 'Fecha y hora', valor: `${fechaLarga(reserva.fecha)} · ${reserva.horaInicio}` },
         ]}
         motivo={motivo}
-        cancelar={motivo || reserva.acciones?.cancelar?.permitido === false ? undefined : { texto: 'Cancelar reserva', ayuda: '¿No vas a pagar? Cancelá la reserva y dejá libre la franja.', onClick: () => setCancelando(true) }}
+        cancelar={motivo ? undefined : { texto: 'Cancelar reserva', ayuda: '¿No vas a pagar? Cancelá la reserva y dejá libre la franja.', onClick: () => setCancelando(true) }}
       />
       {cancelando && (
         <CancelarReserva

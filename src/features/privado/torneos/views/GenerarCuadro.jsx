@@ -4,7 +4,7 @@ import { get, post } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
 import ConfirmDialog from '../../../../shared/components/ConfirmDialog'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import QueSeGenera from '../components/QueSeGenera'
 import Requisito from '../components/Requisito'
@@ -98,9 +98,7 @@ export default function GenerarCuadro() {
         {encabezado}
         <h1 className="font-outfit text-[28px] font-bold">Generar Cuadro de Competencia</h1>
         {!actual ? (
-          <div className="py-16 flex justify-center">
-            <Spinner texto="Cargando resumen" />
-          </div>
+          <Cargando texto="Cargando resumen" variante="detalle" />
         ) : error.status === 404 ? (
           <Alert variante="error" titulo="No encontramos el torneo">
             <Link to={RUTA} className="underline font-semibold">Volver a la lista</Link>

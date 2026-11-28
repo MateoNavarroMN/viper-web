@@ -6,7 +6,7 @@ import Badge from '../../../../shared/components/Badge'
 import Button from '../../../../shared/components/Button'
 import EmptyState from '../../../../shared/components/EmptyState'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { ETIQUETA_DISCIPLINA, rangoFechas } from '../torneos'
 import CancelarInscripcion from './CancelarInscripcion'
 
@@ -112,9 +112,7 @@ export default function MisInscripciones() {
   }
   if (!inscripciones || cargando) {
     return (
-      <div className="py-16 flex justify-center">
-        <Spinner texto="Cargando tus inscripciones" />
-      </div>
+      <Cargando texto="Cargando tus inscripciones" variante="tarjetas" />
     )
   }
   if (inscripciones.length === 0) {

@@ -5,7 +5,7 @@ import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import EmptyState from '../../../../shared/components/EmptyState'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import Tabs from '../../../../shared/components/Tabs'
 import { useAuth } from '../../auth/useAuth'
 import ConfirmarAccionTorneo from '../components/ConfirmarAccionTorneo'
@@ -176,9 +176,7 @@ export default function FichaTorneo() {
             )}
           </Alert>
         ) : (
-          <div className="py-16 flex justify-center">
-            <Spinner texto="Cargando torneo" />
-          </div>
+          <Cargando texto="Cargando torneo" variante="detalle" />
         )}
       </div>
     )

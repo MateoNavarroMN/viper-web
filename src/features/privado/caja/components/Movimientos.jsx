@@ -6,7 +6,7 @@ import Button from '../../../../shared/components/Button'
 import Input from '../../../../shared/components/Input'
 import Paginacion from '../../../../shared/components/Paginacion'
 import Select from '../../../../shared/components/Select'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { fechaDeHoy } from '../../socios/socios'
 import { OPCIONES_CONCEPTO, OPCIONES_METODO_PAGO, OPCIONES_TIPO_MOVIMIENTO, fechaDelDia } from '../caja'
 import DetalleMovimiento from './DetalleMovimiento'
@@ -115,9 +115,7 @@ export default function Movimientos() {
           </button>
         </Alert>
       ) : !datos ? (
-        <div className="py-16 flex justify-center">
-          <Spinner texto="Cargando movimientos" />
-        </div>
+        <Cargando texto="Cargando movimientos" />
       ) : (
         <div className={`flex flex-col gap-6 transition-opacity ${cargando ? 'opacity-60' : ''}`} aria-busy={cargando}>
           {datos.cajaCerrada && (

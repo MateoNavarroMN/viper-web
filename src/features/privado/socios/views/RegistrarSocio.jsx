@@ -8,7 +8,7 @@ import ConfirmDialog from '../../../../shared/components/ConfirmDialog'
 import FormField from '../../../../shared/components/FormField'
 import Input from '../../../../shared/components/Input'
 import Select from '../../../../shared/components/Select'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import BuscarJugador from '../components/BuscarJugador'
 
@@ -147,9 +147,7 @@ export default function RegistrarSocio() {
               </button>
             </Alert>
           ) : !catalogo ? (
-            <div className="py-4 flex justify-center">
-              <Spinner texto="Cargando categorías" />
-            </div>
+            <Cargando texto="Cargando categorías" variante="detalle" />
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-5">
               {DISCIPLINAS.map(({ clave, texto }) => (

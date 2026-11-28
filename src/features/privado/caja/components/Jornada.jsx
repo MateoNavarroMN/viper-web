@@ -6,7 +6,7 @@ import Button from '../../../../shared/components/Button'
 import ConfirmDialog from '../../../../shared/components/ConfirmDialog'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import Badge from '../../../../shared/components/Badge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import { leerPrecio } from '../../torneos/torneos'
 import { MENSAJE_MONTO_INVALIDO, diaConNombre, diaYMes, diferenciaDeCaja, faltaOSobra, importe } from '../caja'
@@ -99,9 +99,7 @@ export default function Jornada({ fecha, hoy, onCerrada }) {
   }
   if (!resumen) {
     return (
-      <div className="py-16 flex justify-center">
-        <Spinner texto="Cargando la jornada" />
-      </div>
+      <Cargando texto="Cargando la jornada" />
     )
   }
 

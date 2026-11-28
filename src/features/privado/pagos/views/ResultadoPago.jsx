@@ -4,6 +4,7 @@ import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
 import EmptyState from '../../../../shared/components/EmptyState'
 import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useAuth } from '../../auth/useAuth'
 import { rutaInicio } from '../../auth/rutaInicio'
 import { fechaHoraCorta } from '../../reservas/reservas'
@@ -88,7 +89,7 @@ export default function ResultadoPago() {
     )
   }
   // Sin respuesta todavía: ni cargó nunca (primera vez) ni hay un estado anterior que mostrar
-  if (cargando) return <div className="py-16 flex justify-center"><Spinner texto="Consultando tu pago" /></div>
+  if (cargando) return <Cargando texto="Consultando tu pago" />
   if (!pago) {
     return (
       <div className="max-w-xl mx-auto w-full flex flex-col gap-6">

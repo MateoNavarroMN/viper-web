@@ -4,7 +4,7 @@ import { get } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import Badge from '../../../../shared/components/Badge'
 import Button from '../../../../shared/components/Button'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import ImagenProducto from '../../tienda/components/ImagenProducto'
 import { ETIQUETA_CATEGORIA } from '../../tienda/tienda'
 import { precio } from '../../torneos/torneos'
@@ -45,9 +45,7 @@ export default function DetalleProducto() {
       </div>
 
       {cargando ? (
-        <div className="py-16 flex justify-center">
-          <Spinner texto="Cargando producto" />
-        </div>
+        <Cargando texto="Cargando producto" variante="detalle" />
       ) : error ? (
         <Alert variante="error" titulo="No pudimos cargar el producto">
           {error}{' '}

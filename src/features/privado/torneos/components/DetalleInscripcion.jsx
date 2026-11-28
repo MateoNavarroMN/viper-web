@@ -6,7 +6,7 @@ import Button from '../../../../shared/components/Button'
 import ConfirmDialog from '../../../../shared/components/ConfirmDialog'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import Modal from '../../../../shared/components/Modal'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import { ETIQUETA_DISCIPLINA, fechaCompleta, fechaHora, precio } from '../torneos'
 
@@ -76,7 +76,7 @@ export default function DetalleInscripcion({ inscripcionId, puedeAnular, onCerra
   return (
     <Modal abierto titulo="Detalle de la inscripción" posicion="abajo-movil" onCerrar={onCerrar}>
       {!actual ? (
-        <div className="py-10 flex justify-center"><Spinner texto="Cargando inscripción" /></div>
+        <Cargando texto="Cargando inscripción" variante="detalle" />
       ) : actual.error ? (
         <Alert variante="error" titulo="No pudimos cargar la inscripción">{actual.error}</Alert>
       ) : (

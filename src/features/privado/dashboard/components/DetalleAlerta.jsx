@@ -4,7 +4,7 @@ import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
 import ConfirmDialog from '../../../../shared/components/ConfirmDialog'
 import EmptyState from '../../../../shared/components/EmptyState'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { post } from '../../../../shared/api/client'
 import { useToast } from '../../../../shared/hooks/useToast'
 import { useConsulta } from '../useConsulta'
@@ -36,7 +36,7 @@ export default function DetalleAlerta({ tipo, onVolver }) {
 
   return (
     <DetalleDashboard onVolver={onVolver}>
-      {!datos && cargando && <div className="py-16 flex justify-center"><Spinner texto="Cargando el detalle" /></div>}
+      {!datos && cargando && <Cargando texto="Cargando el detalle" />}
       {!datos && error && (
         <Alert variante="error" titulo="No se pudo cargar el detalle de la alerta">
           {error}{' '}

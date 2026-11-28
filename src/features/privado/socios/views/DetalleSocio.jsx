@@ -10,7 +10,7 @@ import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import FormField from '../../../../shared/components/FormField'
 import Input from '../../../../shared/components/Input'
 import Select from '../../../../shared/components/Select'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import { validarNombre, validarTelefono } from '../../../../shared/utils/validaciones'
 import CampoBloqueado from '../../perfil/components/CampoBloqueado'
@@ -282,9 +282,7 @@ export default function DetalleSocio() {
       </Link>
 
       {estado.cargando ? (
-        <div className="py-16 flex justify-center">
-          <Spinner texto="Cargando socio" />
-        </div>
+        <Cargando texto="Cargando socio" variante="detalle" />
       ) : estado.noExiste ? (
         <EmptyState titulo="Socio no encontrado" descripcion="El socio que buscás no existe o ya no está disponible." />
       ) : estado.error ? (

@@ -3,7 +3,7 @@ import { get, patch } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
 import Modal from '../../../../shared/components/Modal'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { ETIQUETA_DISCIPLINA, fechaLarga, precio } from '../../torneos/torneos'
 
 const FRANJA_OCUPADA = 'Franja ocupada, elegí otro horario'
@@ -66,7 +66,7 @@ export default function ReasignarCancha({ reserva, onReasignada, onRechazada, on
         {reserva.cliente && <> · {reserva.cliente.nombre} {reserva.cliente.apellido}</>}
       </p>
 
-      {cargando && <div className="py-8 flex justify-center"><Spinner texto="Buscando canchas libres" /></div>}
+      {cargando && <Cargando texto="Buscando canchas libres" />}
 
       {error && (
         <Alert variante="error" titulo="No pudimos buscar las canchas">

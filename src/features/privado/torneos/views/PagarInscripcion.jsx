@@ -4,7 +4,7 @@ import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
 import EmptyState from '../../../../shared/components/EmptyState'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import PantallaDePago from '../../pagos/components/PantallaDePago'
 import CancelarInscripcion from '../components/CancelarInscripcion'
@@ -39,7 +39,7 @@ export default function PagarInscripcion() {
   if (!valido || noExiste) {
     return <EmptyState titulo="No encontramos esa inscripción" descripcion="Revisá tus inscripciones para elegir cuál pagar." accion={<Button onClick={volver}>Ir a mis inscripciones</Button>} />
   }
-  if (cargando) return <div className="py-16 flex justify-center"><Spinner texto="Cargando la inscripción" /></div>
+  if (cargando) return <Cargando texto="Cargando la inscripción" />
   if (error) {
     return (
       <Alert variante="error" titulo="No pudimos cargar la inscripción">

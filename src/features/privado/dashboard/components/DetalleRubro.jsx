@@ -3,7 +3,7 @@ import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
 import EmptyState from '../../../../shared/components/EmptyState'
 import Paginacion from '../../../../shared/components/Paginacion'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import Table from '../../../../shared/components/Table'
 import { ETIQUETA_CONCEPTO, ETIQUETA_METODO_PAGO, fechaYHora, importeConSigno } from '../../caja/caja'
 import { useConsulta } from '../useConsulta'
@@ -56,7 +56,7 @@ export default function DetalleRubro({ rubro, desde, hasta, onVolver }) {
         )}
       </div>
 
-      {!datos && cargando && <div className="py-16 flex justify-center"><Spinner texto="Cargando los movimientos" /></div>}
+      {!datos && cargando && <Cargando texto="Cargando los movimientos" />}
       {!datos && error && (
         <Alert variante="error" titulo="No se pudieron cargar los movimientos">
           {error}{' '}

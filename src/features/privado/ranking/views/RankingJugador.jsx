@@ -4,7 +4,7 @@ import { get } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
 import EmptyState from '../../../../shared/components/EmptyState'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import Tabs from '../../../../shared/components/Tabs'
 import { useAuth } from '../../auth/useAuth'
 import TablaRanking from '../components/TablaRanking'
@@ -129,9 +129,7 @@ export default function RankingJugador() {
     )
   } else if (!filas) {
     contenido = (
-      <div className="py-16 flex justify-center">
-        <Spinner texto="Cargando ranking" />
-      </div>
+      <Cargando texto="Cargando ranking" />
     )
   } else if (filas.length === 0) {
     contenido = categoriaId

@@ -6,7 +6,7 @@ import Button from '../../../../shared/components/Button'
 import Input from '../../../../shared/components/Input'
 import Paginacion from '../../../../shared/components/Paginacion'
 import Select from '../../../../shared/components/Select'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { fechaDeHoy } from '../../socios/socios'
 import { OPCIONES_ESTADO_CIERRE } from '../caja'
 import DetalleCierre from './DetalleCierre'
@@ -88,9 +88,7 @@ export default function Historial() {
           </button>
         </Alert>
       ) : !datos ? (
-        <div className="py-16 flex justify-center">
-          <Spinner texto="Cargando cierres" />
-        </div>
+        <Cargando texto="Cargando cierres" />
       ) : (
         <div className={`flex flex-col gap-3 transition-opacity ${cargando ? 'opacity-60' : ''}`} aria-busy={cargando}>
           {datos.cierres.length === 0 ? (

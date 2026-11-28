@@ -7,7 +7,7 @@ import Checkbox from '../../../../shared/components/Checkbox'
 import ConfirmDialog from '../../../../shared/components/ConfirmDialog'
 import EmptyState from '../../../../shared/components/EmptyState'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import AvisoEtapa from '../components/AvisoEtapa'
 import { BadgeCabeza } from '../components/PanelCabezas'
@@ -114,9 +114,7 @@ export default function CabezasDeSerie() {
         </Link>
         <h1 className="font-outfit text-[28px] font-bold">Configurar Cabezas de Serie</h1>
         {!actual ? (
-          <div className="py-16 flex justify-center">
-            <Spinner texto="Cargando inscripciones" />
-          </div>
+          <Cargando texto="Cargando inscripciones" />
         ) : error.status === 409 ? (
           <AvisoEtapa error={error} formato={ETIQUETA_FORMATO[actual.torneo?.formato]} onVolver={volverALaFicha} />
         ) : error.status === 404 ? (

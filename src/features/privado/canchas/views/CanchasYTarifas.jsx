@@ -6,7 +6,7 @@ import Badge from '../../../../shared/components/Badge'
 import Button from '../../../../shared/components/Button'
 import ConfirmDialog from '../../../../shared/components/ConfirmDialog'
 import EmptyState from '../../../../shared/components/EmptyState'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useMediaQuery } from '../../../../shared/hooks/useMediaQuery'
 import { useToast } from '../../../../shared/hooks/useToast'
 import MenuAcciones from '../../torneos/components/MenuAcciones'
@@ -96,7 +96,7 @@ export default function CanchasYTarifas() {
       <Alert variante="info">El precio por hora rige para las reservas que se creen desde ahora. Las reservas existentes conservan su precio.</Alert>
 
       {cargando && canchas.length === 0 ? (
-        <div className="py-16 flex justify-center"><Spinner texto="Cargando las canchas" /></div>
+        <Cargando texto="Cargando las canchas" />
       ) : error && canchas.length === 0 ? (
         <Alert variante="error" titulo="No pudimos cargar las canchas">
           {error}{' '}

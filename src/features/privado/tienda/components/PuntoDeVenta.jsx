@@ -5,7 +5,7 @@ import BottomSheet from '../../../../shared/components/BottomSheet'
 import Button from '../../../../shared/components/Button'
 import ConfirmDialog from '../../../../shared/components/ConfirmDialog'
 import Modal from '../../../../shared/components/Modal'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useMediaQuery } from '../../../../shared/hooks/useMediaQuery'
 import { useToast } from '../../../../shared/hooks/useToast'
 import { useAuth } from '../../auth/useAuth'
@@ -202,9 +202,7 @@ export default function PuntoDeVenta() {
             </button>
           </Alert>
         ) : cargando ? (
-          <div className="py-16 flex justify-center">
-            <Spinner texto="Cargando productos" />
-          </div>
+          <Cargando texto="Cargando productos" variante="tarjetas" />
         ) : visibles.length === 0 ? (
           <div className="bg-panel border border-gray-800 rounded-2xl px-6 py-12 text-center flex flex-col items-center gap-3">
             <h2 className="font-outfit text-lg font-bold">{productos.length === 0 ? 'No hay productos para vender' : 'No se encontraron productos'}</h2>

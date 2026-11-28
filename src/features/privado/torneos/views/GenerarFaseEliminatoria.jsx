@@ -4,7 +4,7 @@ import { get, post } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import Badge from '../../../../shared/components/Badge'
 import Button from '../../../../shared/components/Button'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import Requisito from '../components/Requisito'
 import ResolverEmpate from '../components/ResolverEmpate'
@@ -118,7 +118,7 @@ export default function GenerarFaseEliminatoria() {
     </div>
   )
 
-  if (!actual) return pantalla(<div className="py-16 flex justify-center"><Spinner texto="Cargando zonas" /></div>)
+  if (!actual) return pantalla(<Cargando texto="Cargando zonas" variante="detalle" />)
 
   const { torneo, cuadro, error } = actual
   if (error) {

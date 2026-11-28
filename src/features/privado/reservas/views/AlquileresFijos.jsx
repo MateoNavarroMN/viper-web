@@ -7,7 +7,7 @@ import EmptyState from '../../../../shared/components/EmptyState'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import Paginacion from '../../../../shared/components/Paginacion'
 import Select from '../../../../shared/components/Select'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { dniConPuntos } from '../../../../shared/utils/dni'
 import { ETIQUETA_DISCIPLINA, fechaCompleta } from '../../torneos/torneos'
 import { OPCIONES_ESTADO_CONTRATO, horarioDelContrato } from '../reservas'
@@ -157,7 +157,7 @@ export default function AlquileresFijos() {
         </Alert>
       )}
 
-      {!datos && !error && <div className="py-16 flex justify-center"><Spinner texto="Cargando alquileres fijos" /></div>}
+      {!datos && !error && <Cargando texto="Cargando alquileres fijos" />}
 
       {datos && datos.contratos.length === 0 && (
         <EmptyState

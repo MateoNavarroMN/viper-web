@@ -3,7 +3,7 @@ import { get } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import Modal from '../../../../shared/components/Modal'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { fechaYHora } from '../../comunicados/comunicados'
 
 // Texto completo de un comunicado de la cartelera. Pide el detalle al abrirse (la lista solo trae un extracto).
@@ -25,7 +25,7 @@ export default function DetalleNovedad({ id, onCerrar }) {
   return (
     <Modal abierto titulo={comunicado?.titulo ?? 'Comunicado'} posicion="abajo-movil" onCerrar={onCerrar}>
       {cargando ? (
-        <div className="py-8 flex justify-center"><Spinner texto="Cargando el comunicado" /></div>
+        <Cargando texto="Cargando el comunicado" />
       ) : error ? (
         <Alert variante="advertencia">{error}</Alert>
       ) : (

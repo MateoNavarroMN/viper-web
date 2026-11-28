@@ -7,7 +7,7 @@ import ConfirmDialog from '../../../../shared/components/ConfirmDialog'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import Paginacion from '../../../../shared/components/Paginacion'
 import Select from '../../../../shared/components/Select'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useMediaQuery } from '../../../../shared/hooks/useMediaQuery'
 import { useToast } from '../../../../shared/hooks/useToast'
 import MenuAcciones from '../../torneos/components/MenuAcciones'
@@ -218,9 +218,7 @@ export default function ListadoProductos() {
           </button>
         </Alert>
       ) : !datos ? (
-        <div className="py-16 flex justify-center">
-          <Spinner texto="Cargando productos" />
-        </div>
+        <Cargando texto="Cargando productos" />
       ) : datos.productos.length === 0 ? (
         <SinResultadosProductos hayFiltros={hayFiltros} onLimpiar={limpiarFiltros} accion={botonNuevo} />
       ) : (

@@ -6,7 +6,7 @@ import Badge from '../../../../shared/components/Badge'
 import Checkbox from '../../../../shared/components/Checkbox'
 import EmptyState from '../../../../shared/components/EmptyState'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { agruparPorDia, esDelJugador, hoy } from '../cronograma'
 import { partidosDelCuadro } from '../programacion'
 import { motivoSinCorreccion } from '../resultado'
@@ -92,7 +92,7 @@ export default function PanelCronograma({ torneo, jugadorId = null, puedeGestion
 
   if (torneo.estado === 'CANCELADO') return <Alert variante="info">El torneo se canceló antes de generar el cuadro: no hay cronograma.</Alert>
   if (!generado) return <EmptyState titulo="Todavía no hay cronograma" descripcion="El cronograma se arma cuando se genera el cuadro y se programan los partidos." />
-  if (!actual) return <div className="py-16 flex justify-center"><Spinner texto="Cargando cronograma" /></div>
+  if (!actual) return <Cargando texto="Cargando cronograma" variante="detalle" />
   if (actual.error) {
     return (
       <Alert variante="error" titulo="No pudimos cargar el cronograma">

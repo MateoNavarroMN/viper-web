@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import Alert from '../../../../shared/components/Alert'
 import BottomSheet from '../../../../shared/components/BottomSheet'
 import Button from '../../../../shared/components/Button'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import Tabs from '../../../../shared/components/Tabs'
 import { useMediaQuery } from '../../../../shared/hooks/useMediaQuery'
 import AlertasDashboard from '../components/AlertasDashboard'
@@ -179,7 +179,7 @@ export default function Dashboard() {
       {esCelular && <Tabs pestanas={VISTAS} activa={vista} onCambiar={setVista} />}
 
       {!datos && cargando && (
-        <div className="py-16 flex justify-center"><Spinner texto="Cargando el balance" /></div>
+        <Cargando texto="Cargando el balance" variante="tarjetas"/>
       )}
 
       {!datos && error && (
