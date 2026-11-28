@@ -5,6 +5,7 @@ import Logo from '../../../shared/components/Logo'
 import { rutaInicio } from '../auth/rutaInicio'
 import { useAuth } from '../auth/useAuth'
 import { useTema } from '../../../shared/hooks/useTema'
+import Campanita from '../notificaciones/Campanita'
 import BotonTema from './BotonTema'
 import MenuUsuario from './MenuUsuario'
 import Navegacion from './Navegacion.jsx'
@@ -188,11 +189,7 @@ export default function AppLayout() {
           </div>
           <div className="flex items-center gap-2 sm:gap-4">
             <BotonTema tema={tema} onAlternar={alternarTema} />
-            <button type="button" aria-label="Notificaciones" className="p-2 rounded-lg text-texto-suave hover:text-viper transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-viper">
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.94 1.94 0 0 0 3.4 0" />
-              </svg>
-            </button>
+            <Campanita />
             <Link to={PANTALLAS.perfil.ruta} aria-label="Mi perfil" className="rounded-full focus-visible:outline-2 focus-visible:outline-viper">
               <Avatar semilla={usuario.id} tamano={32} />
             </Link>

@@ -1,9 +1,10 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { Link } from 'react-router-dom'
 import Avatar from '../../../shared/components/Avatar'
 import Button from '../../../shared/components/Button'
 import Modal from '../../../shared/components/Modal'
+import { useCierreFlotante } from '../../../shared/hooks/useCierreFlotante'
 import { ETIQUETA_ROL } from '../auth/permisos'
 import { useAuth } from '../auth/useAuth'
 import Icono from './Icono'
@@ -26,24 +27,7 @@ export default function MenuUsuario({ onNavegar }) {
     setConfirmandoSalida(true)
   }
 
-  useEffect(() => {
-    if (!abierto) return undefined
-    const alTocarAfuera = (evento) => {
-      if (!contenedor.current?.contains(evento.target)) setAbierto(false)
-    }
-    const alTeclear = (evento) => {
-      if (evento.key === 'Escape') {
-        setAbierto(false)
-        boton.current?.focus()
-      }
-    }
-    document.addEventListener('mousedown', alTocarAfuera)
-    document.addEventListener('keydown', alTeclear)
-    return () => {
-      document.removeEventListener('mousedown', alTocarAfuera)
-      document.removeEventListener('keydown', alTeclear)
-    }
-  }, [abierto])
+  useCierreFlotante(abierto, contenedor, () => setAbierto(false), () => boton.current?.focus())
 
   const itemBase =
     'w-full flex items-center gap-3 px-4 py-3 text-left text-sm hover:bg-fondo transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-viper'
