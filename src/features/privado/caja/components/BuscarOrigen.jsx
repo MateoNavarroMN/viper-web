@@ -4,7 +4,7 @@ import Alert from '../../../../shared/components/Alert'
 import Badge from '../../../../shared/components/Badge'
 import Button from '../../../../shared/components/Button'
 import Input from '../../../../shared/components/Input'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { dniConPuntos } from '../../../../shared/utils/dni'
 import { fechaCompleta, fechaHora } from '../../torneos/torneos'
 import { PENDIENTES_DE, importe } from '../caja'
@@ -131,9 +131,7 @@ export default function BuscarOrigen({ concepto, valor, onElegir, error, recarga
       </div>
 
       {buscando && (
-        <div className="py-4 flex justify-center">
-          <Spinner texto="Buscando" />
-        </div>
+        <Cargando texto="Buscando" />
       )}
 
       {errorBusqueda && (

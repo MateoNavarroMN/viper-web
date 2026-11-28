@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { get, put } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import FormularioComunicado from '../components/FormularioComunicado'
 
@@ -36,7 +36,7 @@ export default function EditarComunicado() {
       </Link>
 
       {cargando ? (
-        <div className="py-16 flex justify-center"><Spinner texto="Cargando el comunicado" /></div>
+        <Cargando texto="Cargando el comunicado" variante="detalle" />
       ) : noExiste ? (
         <Alert variante="error" titulo="Comunicado no encontrado">
           No existe un comunicado con ese enlace.{' '}

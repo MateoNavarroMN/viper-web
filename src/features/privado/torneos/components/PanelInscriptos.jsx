@@ -5,7 +5,7 @@ import Button from '../../../../shared/components/Button'
 import EmptyState from '../../../../shared/components/EmptyState'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import Select from '../../../../shared/components/Select'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import { fechaCompleta, fechaHora, normalizar } from '../torneos'
 import CobroInscripcion from './CobroInscripcion'
@@ -178,9 +178,7 @@ export default function PanelInscriptos({ torneoId, puedeCobrar, precioInscripci
         <button type="button" onClick={recargar} className="underline font-semibold cursor-pointer">Reintentar</button>
       </Alert>
     ) : (
-      <div className="py-16 flex justify-center">
-        <Spinner texto="Cargando inscriptos" />
-      </div>
+      <Cargando texto="Cargando inscriptos" variante="detalle" />
     )
   }
 

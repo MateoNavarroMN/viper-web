@@ -4,7 +4,7 @@ import { get } from '../../../../shared/api/client'
 import { useAuth } from '../../auth/useAuth'
 import Alert from '../../../../shared/components/Alert'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import PanelInscripcion from '../components/PanelInscripcion'
 import PanelSeguimiento from '../components/PanelSeguimiento'
 import { ETIQUETA_DISCIPLINA, ETIQUETA_FORMATO, precio, rangoFechas } from '../torneos'
@@ -69,9 +69,7 @@ export default function FichaTorneoJugador() {
             )}
           </Alert>
         ) : (
-          <div className="py-16 flex justify-center">
-            <Spinner texto="Cargando torneo" />
-          </div>
+          <Cargando texto="Cargando torneo" variante="detalle"/>
         )}
       </div>
     )

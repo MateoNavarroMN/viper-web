@@ -3,7 +3,7 @@ import { Link, useSearchParams } from 'react-router-dom'
 import { get } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import Tabs from '../../../../shared/components/Tabs'
 import { useAuth } from '../../auth/useAuth'
 import GrillaCanchas from '../components/GrillaCanchas'
@@ -183,7 +183,7 @@ function CanchasDelDia({ dia, partidos }) {
         ) : actual ? (
           <GrillaCanchas disponibilidad={actual.datos} etiquetas={etiquetas} onElegir={setElegida} />
         ) : (
-          <div className="py-16 flex justify-center"><Spinner texto="Cargando las canchas" /></div>
+          <Cargando texto="Cargando las canchas" />
         )}
       </div>
       <ul className="flex flex-wrap gap-x-5 gap-y-2 mt-5 text-xs text-texto-suave" aria-label="Referencias">
@@ -290,7 +290,7 @@ export default function Calendario() {
             </div>
 
             {!actual ? (
-              <div className="pt-5 flex justify-center"><Spinner texto="Cargando el calendario" /></div>
+              <Cargando texto="Cargando el calendario" />
             ) : (
               torneos.length > 0 && (
                 <ul className="flex flex-wrap gap-x-5 gap-y-2 mt-5 text-sm" aria-label="Torneos del período">

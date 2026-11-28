@@ -5,7 +5,7 @@ import Alert from '../../../../shared/components/Alert'
 import Badge from '../../../../shared/components/Badge'
 import Button from '../../../../shared/components/Button'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import Tabs from '../../../../shared/components/Tabs'
 import { useMediaQuery } from '../../../../shared/hooks/useMediaQuery'
 import { useToast } from '../../../../shared/hooks/useToast'
@@ -267,7 +267,7 @@ function Programador({ torneo, partido, partidos }) {
                 onElegir={elegir}
               />
             ) : (
-              <div className="py-16 flex justify-center"><Spinner texto="Cargando disponibilidad" /></div>
+              <Cargando texto="Cargando disponibilidad" />
             )}
           </div>
 
@@ -325,7 +325,7 @@ export default function ProgramarPartido() {
 
   let contenido
   if (!actual) {
-    contenido = <div className="py-16 flex justify-center"><Spinner texto="Cargando partido" /></div>
+    contenido = <Cargando texto="Cargando partido" variante="detalle" />
   } else if (actual.error) {
     contenido = (
       <Alert variante="error" titulo="No pudimos cargar el partido">

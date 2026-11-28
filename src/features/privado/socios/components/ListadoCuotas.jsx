@@ -7,7 +7,7 @@ import Button from '../../../../shared/components/Button'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import Paginacion from '../../../../shared/components/Paginacion'
 import Select from '../../../../shared/components/Select'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { escribirPrecio, fechaCompleta, precio } from '../../torneos/torneos'
 import {
   ETIQUETA_METODO_PAGO,
@@ -243,9 +243,7 @@ export default function ListadoCuotas() {
           </button>
         </Alert>
       ) : !datos ? (
-        <div className="py-16 flex justify-center">
-          <Spinner texto="Cargando cuotas" />
-        </div>
+        <Cargando texto="Cargando cuotas" />
       ) : datos.cuotas.length === 0 ? (
         <SinResultadosCuotas hayFiltros={hayFiltros} onLimpiar={limpiarFiltros} />
       ) : (

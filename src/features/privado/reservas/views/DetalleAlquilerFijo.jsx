@@ -5,7 +5,7 @@ import Badge from '../../../../shared/components/Badge'
 import Button from '../../../../shared/components/Button'
 import EmptyState from '../../../../shared/components/EmptyState'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import AccionesContrato from '../components/AccionesContrato'
 import { dniConPuntos } from '../../../../shared/utils/dni'
 import { ETIQUETA_DISCIPLINA, fechaCompleta, fechaHora, fechaLarga, precio } from '../../torneos/torneos'
@@ -29,7 +29,7 @@ export default function DetalleAlquilerFijo() {
   const [resultado, setResultado] = useState(null) // { variante, titulo?, mensaje, fechas? } de la última acción
   const volver = <Link to="/gestion/alquileres-fijos" className="text-sm text-viper hover:underline w-fit">← Volver a alquileres fijos</Link>
 
-  if (cargando) return <div className="py-16 flex justify-center"><Spinner texto="Cargando el contrato" /></div>
+  if (cargando) return <Cargando texto="Cargando el contrato" variante="detalle" />
   if (noExiste) {
     return (
       <div className="max-w-3xl mx-auto flex flex-col gap-5">

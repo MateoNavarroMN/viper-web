@@ -5,7 +5,7 @@ import Alert from '../../../../shared/components/Alert'
 import Avatar from '../../../../shared/components/Avatar'
 import Badge from '../../../../shared/components/Badge'
 import EmptyState from '../../../../shared/components/EmptyState'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useAuth } from '../../auth/useAuth'
 import HistorialPuntos from '../components/HistorialPuntos'
 import { DISCIPLINAS, nombreCompleto, rutaRanking } from '../ranking'
@@ -117,9 +117,7 @@ export default function DetalleJugadorRanking() {
     )
   } else if (!datos) {
     contenido = (
-      <div className="py-16 flex justify-center">
-        <Spinner texto="Cargando detalle" />
-      </div>
+      <Cargando texto="Cargando detalle" variante="detalle" />
     )
   } else {
     const hayRevertidos = datos.movimientos.some((m) => m.revertido)

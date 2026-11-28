@@ -4,7 +4,7 @@ import { get } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import Badge from '../../../../shared/components/Badge'
 import Button from '../../../../shared/components/Button'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { ETIQUETA_FORMATO, nombrePareja, puntosTexto, REGLA_CABEZAS } from '../torneos'
 import AvisoEtapa from './AvisoEtapa'
 
@@ -56,9 +56,7 @@ export default function PanelCabezas({ torneoId, inscriptos, formato }) {
 
   if (!actual) {
     return (
-      <div className="py-16 flex justify-center">
-        <Spinner texto="Cargando cabezas de serie" />
-      </div>
+      <Cargando texto="Cargando cabezas de serie" variante="detalle" />
     )
   }
 

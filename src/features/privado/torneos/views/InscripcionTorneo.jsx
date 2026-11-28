@@ -4,7 +4,7 @@ import { get, post } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import BuscarCompanero from '../components/BuscarCompanero'
 import { ETIQUETA_DISCIPLINA, fechaHora, precio, rangoFechas } from '../torneos'
@@ -132,9 +132,7 @@ export default function InscripcionTorneo() {
             )}
           </Alert>
         ) : (
-          <div className="py-16 flex justify-center">
-            <Spinner texto="Cargando torneo" />
-          </div>
+          <Cargando texto="Cargando torneo"/>
         )}
       </div>
     )

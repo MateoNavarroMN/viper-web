@@ -3,7 +3,7 @@ import { useLocation, useNavigate, useSearchParams } from 'react-router-dom'
 import { get } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import CamposFiltro from '../components/CamposFiltro'
 import PanelFiltros from '../components/PanelFiltros'
 import ProductoTarjeta from '../components/ProductoTarjeta'
@@ -163,9 +163,7 @@ export default function TiendaJugador() {
           </button>
         </Alert>
       ) : lista.llave === null || (cargando && productos.length === 0) ? (
-        <div className="py-16 flex justify-center">
-          <Spinner texto="Cargando productos" />
-        </div>
+        <Cargando texto="Cargando productos" variante="tarjetas" />
       ) : productos.length === 0 ? (
         <div className="bg-panel border border-gray-800 rounded-2xl px-6 py-12 text-center flex flex-col items-center gap-3">
           <h2 className="font-outfit text-lg font-bold">{hayFiltros ? 'No se encontraron productos' : 'La tienda aún no tiene productos publicados'}</h2>

@@ -3,7 +3,7 @@ import { useNavigate } from 'react-router-dom'
 import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { ETIQUETA_DISCIPLINA, fechaLarga, precio } from '../../torneos/torneos'
 import { useReserva } from '../useReserva'
 import { ACCIONES_RESERVA, TIPO_LARGO, TIPOS_OCUPACION, fechaHoraCorta, rutaNuevaReserva, rutaTurnoDirecto } from '../reservas'
@@ -43,7 +43,7 @@ function TurnoLibre({ fecha, cancha, franja, personal }) {
 function ReservaOcupada({ id, acciones }) {
   const { cargando, error, noExiste, reserva, reintentar } = useReserva(id)
 
-  if (cargando) return <div className="py-10 flex justify-center"><Spinner texto="Cargando la reserva" /></div>
+  if (cargando) return <Cargando texto="Cargando la reserva" variante="detalle" />
   if (noExiste) return <Alert variante="advertencia">Esta reserva ya no existe. La grilla se actualiza sola.</Alert>
   if (error) {
     return (

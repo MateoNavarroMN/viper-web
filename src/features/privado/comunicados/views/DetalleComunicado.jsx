@@ -4,7 +4,7 @@ import { get } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { fechaYHora, nombreDelAutor } from '../comunicados'
 import { useAccionesComunicado } from '../useAccionesComunicado'
 
@@ -56,7 +56,7 @@ export default function DetalleComunicado() {
       </Link>
 
       {cargando && !comunicado ? (
-        <div className="py-16 flex justify-center"><Spinner texto="Cargando el comunicado" /></div>
+        <Cargando texto="Cargando el comunicado" variante="detalle" />
       ) : noExiste ? (
         <Alert variante="error" titulo="Comunicado no encontrado">
           No existe un comunicado con ese enlace.{' '}

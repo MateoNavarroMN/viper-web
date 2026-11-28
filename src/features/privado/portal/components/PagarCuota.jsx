@@ -3,7 +3,7 @@ import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
 import EmptyState from '../../../../shared/components/EmptyState'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import PantallaDePago from '../../pagos/components/PantallaDePago'
 import { estadoDeCuota, nombrePeriodo } from '../../socios/socios'
 import { fechaCompleta, precio } from '../../torneos/torneos'
@@ -27,7 +27,7 @@ export default function PagarCuota() {
   if (!valido || noExiste) {
     return <EmptyState titulo="No encontramos esa cuota" descripcion={desdePortal ? 'Revisá tus cuotas en el inicio para elegir cuál pagar.' : 'Revisá tus cuotas en Mi actividad para elegir cuál pagar.'} accion={<Button onClick={volver}>{desdePortal ? 'Ir al inicio' : 'Ir a mi actividad'}</Button>} />
   }
-  if (cargando) return <div className="py-16 flex justify-center"><Spinner texto="Cargando la cuota" /></div>
+  if (cargando) return <Cargando texto="Cargando la cuota" />
   if (error) {
     return (
       <Alert variante="error" titulo="No pudimos cargar la cuota">

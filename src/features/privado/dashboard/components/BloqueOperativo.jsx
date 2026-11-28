@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import BloqueBalance from './BloqueBalance'
 
 // Mensaje informativo dentro de un bloque (los estados vacíos del panel)
@@ -53,7 +53,7 @@ export default function BloqueOperativo({ titulo, consulta, ruta, insignia, chil
         </div>
       )}
     >
-      {!datos && cargando && <div className="py-8 flex justify-center"><Spinner texto={`Cargando ${titulo.toLowerCase()}`} /></div>}
+      {!datos && cargando && <Cargando texto={`Cargando ${titulo.toLowerCase()}`} filas={3} />}
       {!datos && error && (
         <Alert variante="error" titulo="No se pudieron cargar los datos">
           Revisá tu conexión e intentá de nuevo.{' '}

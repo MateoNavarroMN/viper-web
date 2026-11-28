@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { get, patch } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import { precio } from '../../torneos/torneos'
 import FormularioCancha from '../components/FormularioCancha'
@@ -76,7 +76,7 @@ export default function EditarCancha() {
       </Link>
 
       {cargando ? (
-        <div className="py-16 flex justify-center"><Spinner texto="Cargando la cancha" /></div>
+        <Cargando texto="Cargando la cancha" variante="detalle" />
       ) : noExiste ? (
         <Alert variante="error" titulo="Cancha no encontrada">
           No existe una cancha con ese enlace.{' '}

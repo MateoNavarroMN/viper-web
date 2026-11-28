@@ -6,7 +6,7 @@ import Avatar from '../../../../shared/components/Avatar'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import Paginacion from '../../../../shared/components/Paginacion'
 import Select from '../../../../shared/components/Select'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { fechaCompleta } from '../../torneos/torneos'
 import { OPCIONES_CUOTAS_SOCIO, OPCIONES_ESTADO_SOCIO, dniConPuntos } from '../socios'
 import SinResultadosSocios from './SinResultadosSocios'
@@ -163,9 +163,7 @@ export default function ListadoSocios() {
           </button>
         </Alert>
       ) : !datos ? (
-        <div className="py-16 flex justify-center">
-          <Spinner texto="Cargando socios" />
-        </div>
+        <Cargando texto="Cargando socios" />
       ) : datos.socios.length === 0 ? (
         <SinResultadosSocios hayFiltros={hayFiltros} onLimpiar={limpiarFiltros} />
       ) : (

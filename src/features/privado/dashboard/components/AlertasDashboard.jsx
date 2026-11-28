@@ -1,6 +1,6 @@
 import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useConsulta } from '../useConsulta'
 import { ALERTAS, ordenarAlertas, textoDeAlerta } from '../dashboard'
 import BloqueBalance from './BloqueBalance'
@@ -31,7 +31,7 @@ export default function AlertasDashboard({ onElegir }) {
       )}
       className="h-full"
     >
-      {!datos && cargando && <div className="py-8 flex justify-center"><Spinner texto="Cargando las alertas" /></div>}
+      {!datos && cargando && <Cargando texto="Cargando las alertas" />}
       {!datos && error && (
         <Alert variante="error" titulo="No se pudieron cargar las alertas">
           Revisá tu conexión e intentá de nuevo.{' '}

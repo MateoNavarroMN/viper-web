@@ -3,7 +3,7 @@ import { Link, useParams } from 'react-router-dom'
 import { get } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useAuth } from '../../auth/useAuth'
 import PanelInscriptos from '../components/PanelInscriptos'
 import { ETIQUETA_DISCIPLINA } from '../torneos'
@@ -45,9 +45,7 @@ export default function InscriptosTorneo() {
             {noExiste ? <Link to={RUTA} className="underline font-semibold">Volver a la lista</Link> : error}
           </Alert>
         ) : (
-          <div className="py-16 flex justify-center">
-            <Spinner texto="Cargando torneo" />
-          </div>
+          <Cargando texto="Cargando torneo" />
         )}
       </div>
     )

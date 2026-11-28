@@ -8,7 +8,7 @@ import ConfirmDialog from '../../../../shared/components/ConfirmDialog'
 import EmptyState from '../../../../shared/components/EmptyState'
 import FormField from '../../../../shared/components/FormField'
 import Select from '../../../../shared/components/Select'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { esDia, hoy } from '../../calendario/calendario'
 import { ETIQUETA_DISCIPLINA, fechaLarga, precio } from '../../torneos/torneos'
 import {
@@ -150,7 +150,7 @@ export default function NuevoTurnoDirecto() {
   if (!valido) {
     return <EmptyState titulo="No encontramos ese turno" descripcion="Elegí un turno libre desde la grilla de reservas." accion={<Button onClick={() => navigate('/gestion/reservas')}>Ir a la grilla</Button>} />
   }
-  if (cargando) return <div className="py-16 flex justify-center"><Spinner texto="Cargando el turno" /></div>
+  if (cargando) return <Cargando texto="Cargando el turno" />
   if (error) {
     return (
       <Alert variante="error" titulo="No pudimos cargar el turno">

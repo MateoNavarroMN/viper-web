@@ -4,7 +4,7 @@ import Alert from '../../../../shared/components/Alert'
 import Badge from '../../../../shared/components/Badge'
 import BottomSheet from '../../../../shared/components/BottomSheet'
 import Button from '../../../../shared/components/Button'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { fechaCorta, nombreInstancia, puntosLargo } from '../reglas'
 
 // Historial de una instancia (CU 4.3 · A1, solo lectura): todas las reglas que tuvo, de la más nueva a la más vieja.
@@ -43,9 +43,7 @@ export default function HistorialRegla({ disciplina, instancia, onCerrar }) {
           </button>
         </Alert>
       ) : !historial ? (
-        <div className="py-10 flex justify-center">
-          <Spinner texto="Cargando historial" />
-        </div>
+        <Cargando texto="Cargando historial" />
       ) : historial.length === 0 ? (
         <Alert variante="info">Esta instancia todavía no tiene reglas.</Alert>
       ) : (

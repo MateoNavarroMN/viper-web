@@ -4,7 +4,7 @@ import { get } from '../../../../shared/api/client'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import Alert from '../../../../shared/components/Alert'
 import Badge from '../../../../shared/components/Badge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import MisCuotas from './MisCuotas'
 import Nota from './Nota'
 
@@ -90,9 +90,7 @@ export default function MiActividad() {
   }
   if (!datos) {
     return (
-      <div className="py-16 flex justify-center">
-        <Spinner texto="Cargando actividad" />
-      </div>
+      <Cargando texto="Cargando actividad" />
     )
   }
 

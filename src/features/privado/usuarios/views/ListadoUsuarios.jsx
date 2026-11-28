@@ -7,7 +7,7 @@ import Badge from '../../../../shared/components/Badge'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import Paginacion from '../../../../shared/components/Paginacion'
 import Select from '../../../../shared/components/Select'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { ETIQUETA_ROL, VARIANTE_ROL } from '../../auth/permisos'
 import SinResultados from '../components/SinResultados'
 
@@ -187,9 +187,7 @@ export default function ListadoUsuarios() {
           </button>
         </Alert>
       ) : !datos ? (
-        <div className="py-16 flex justify-center">
-          <Spinner texto="Cargando usuarios" />
-        </div>
+        <Cargando texto="Cargando usuarios" />
       ) : datos.usuarios.length === 0 ? (
         <SinResultados hayFiltros={hayFiltros} onLimpiar={limpiarFiltros} />
       ) : (

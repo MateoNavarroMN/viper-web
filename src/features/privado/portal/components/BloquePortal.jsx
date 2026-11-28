@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import Button from '../../../../shared/components/Button'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import Aviso from './Aviso'
 
 // Marco de un bloque del panel del jugador: título, un enlace opcional («Ver todas») y los tres estados de carga, error y vacío.
@@ -21,7 +21,7 @@ export default function BloquePortal({ titulo, enlace, estado, vacio = null, chi
       </header>
       <div className="p-4">
         {cargando ? (
-          <div className="py-8 flex justify-center"><Spinner texto={`Cargando ${titulo.toLowerCase()}`} /></div>
+          <Cargando texto={`Cargando ${titulo.toLowerCase()}`} filas={3} />
         ) : error ? (
           <div role="alert" className="bg-fondo border border-gray-800 rounded-xl px-4 py-3 flex items-center gap-3">
             <svg className="shrink-0 text-error" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

@@ -8,7 +8,7 @@ import FormField from '../../../../shared/components/FormField'
 import Input from '../../../../shared/components/Input'
 import Modal from '../../../../shared/components/Modal'
 import Select from '../../../../shared/components/Select'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import { escribirPrecio, leerPrecio } from '../../torneos/torneos'
 import { OPCIONES_MES, nombrePeriodo, opcionesAnio, periodoActual } from '../socios'
@@ -152,9 +152,7 @@ export default function GenerarCuotas({ onCerrar, onGenerado }) {
               </button>
             </Alert>
           ) : cargandoPreview ? (
-            <div className="py-2 flex justify-center">
-              <Spinner texto="Consultando socios" />
-            </div>
+            <Cargando texto="Consultando socios" variante="detalle" />
           ) : sinSocios ? (
             <Alert variante="advertencia" titulo="No hay socios con estado Activo">
               Registrá un socio para poder generar cuotas.

@@ -9,7 +9,7 @@ import ConfirmDialog from '../../../../shared/components/ConfirmDialog'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import FormField from '../../../../shared/components/FormField'
 import Input from '../../../../shared/components/Input'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import WORegistrado from '../components/WORegistrado'
 import { partidosDelCuadro, rivalesDe } from '../programacion'
@@ -274,7 +274,7 @@ export default function RegistrarWO() {
 
   let contenido
   if (!actual) {
-    contenido = <div className="py-16 flex justify-center"><Spinner texto="Cargando partido" /></div>
+    contenido = <Cargando texto="Cargando partido" variante="detalle" />
   } else if (actual.error) {
     contenido = (
       <Alert variante="error" titulo="No pudimos cargar el partido">

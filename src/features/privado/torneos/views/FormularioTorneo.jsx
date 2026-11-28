@@ -7,7 +7,7 @@ import ConfirmDialog from '../../../../shared/components/ConfirmDialog'
 import FormField from '../../../../shared/components/FormField'
 import Input from '../../../../shared/components/Input'
 import Select from '../../../../shared/components/Select'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import { ESTADOS } from '../../../../shared/utils/estados'
 import Contador from '../components/Contador'
@@ -281,9 +281,7 @@ export default function FormularioTorneo() {
             )}
           </Alert>
         ) : (
-          <div className="py-16 flex justify-center">
-            <Spinner texto="Cargando torneo" />
-          </div>
+          <Cargando texto="Cargando torneo" variante="detalle" />
         )}
       </div>
     )

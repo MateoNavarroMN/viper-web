@@ -4,7 +4,7 @@ import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
 import EmptyState from '../../../../shared/components/EmptyState'
 import Paginacion from '../../../../shared/components/Paginacion'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { precio } from '../../torneos/torneos'
 import { VISTAS_MIS_RESERVAS, avisoDeCambio } from '../reservas'
 import { useMisReservas } from '../useMisReservas'
@@ -73,7 +73,7 @@ export default function MisReservas({ onVerGrilla, acciones }) {
 
       {resultado && <Alert variante={resultado.variante}>{resultado.mensaje}</Alert>}
 
-      {cargando && <div className="py-16 flex justify-center"><Spinner texto="Cargando tus reservas" /></div>}
+      {cargando && <Cargando texto="Cargando tus reservas" variante="tarjetas" />}
 
       {error && (
         <Alert variante="error" titulo="No pudimos cargar tus reservas">

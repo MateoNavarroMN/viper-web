@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { get, patch } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import FormularioProducto from '../components/FormularioProducto'
 import { RUTA_TIENDA } from '../tienda'
@@ -35,7 +35,7 @@ export default function EditarProducto() {
       </Link>
 
       {cargando ? (
-        <div className="py-16 flex justify-center"><Spinner texto="Cargando el producto" /></div>
+        <Cargando texto="Cargando el producto" variante="detalle" />
       ) : noExiste ? (
         <Alert variante="error" titulo="Producto no encontrado">
           No existe un producto con ese enlace.{' '}

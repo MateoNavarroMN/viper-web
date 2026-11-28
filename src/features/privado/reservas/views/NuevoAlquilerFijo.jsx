@@ -8,7 +8,7 @@ import ConfirmDialog from '../../../../shared/components/ConfirmDialog'
 import FormField from '../../../../shared/components/FormField'
 import Input from '../../../../shared/components/Input'
 import Select from '../../../../shared/components/Select'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { esDia, hoy } from '../../calendario/calendario'
 import { ETIQUETA_DISCIPLINA, fechaCompleta, fechaLarga, precio, sumarDias } from '../../torneos/torneos'
 import {
@@ -134,7 +134,7 @@ export default function NuevoAlquilerFijo() {
     }
   }
 
-  if (cargando) return <div className="py-16 flex justify-center"><Spinner texto="Cargando las canchas" /></div>
+  if (cargando) return <Cargando texto="Cargando las canchas" />
   if (error) {
     return (
       <Alert variante="error" titulo="No pudimos cargar las canchas">

@@ -7,7 +7,7 @@ import EmptyState from '../../../../shared/components/EmptyState'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import Paginacion from '../../../../shared/components/Paginacion'
 import Select from '../../../../shared/components/Select'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import MenuAcciones from '../../torneos/components/MenuAcciones'
 import { OPCIONES_ESTADO, cantidadComunicados, fechaYHora, nombreDelAutor } from '../comunicados'
 import { useAccionesComunicado } from '../useAccionesComunicado'
@@ -174,7 +174,7 @@ export default function Comunicados() {
           <Button variante="neutro" onClick={() => setReintento((n) => n + 1)} className="ml-2">Reintentar</Button>
         </Alert>
       ) : !datos ? (
-        <div className="py-16 flex justify-center"><Spinner texto="Cargando los comunicados" /></div>
+        <Cargando texto="Cargando los comunicados" />
       ) : datos.comunicados.length === 0 && !hayFiltros ? (
         <EmptyState
           titulo="Todavía no hay comunicados"

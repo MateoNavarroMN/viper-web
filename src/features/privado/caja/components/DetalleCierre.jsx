@@ -4,7 +4,7 @@ import Alert from '../../../../shared/components/Alert'
 import BottomSheet from '../../../../shared/components/BottomSheet'
 import Button from '../../../../shared/components/Button'
 import Paginacion from '../../../../shared/components/Paginacion'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { usePaginaLocal } from '../../../../shared/hooks/usePaginaLocal'
 import { ETIQUETA_CONCEPTO, ETIQUETA_METODO_PAGO, diaConNombre, horaDelMovimiento, importeConSigno } from '../caja'
 import DatosDelCierre from './DatosDelCierre'
@@ -31,9 +31,7 @@ export default function DetalleCierre({ id, onCerrar }) {
   return (
     <BottomSheet abierto titulo={datos ? `Cierre del ${diaConNombre(datos.cierre.fecha)}` : 'Detalle del cierre'} onCerrar={onCerrar}>
       {cargando ? (
-        <div className="py-10 flex justify-center">
-          <Spinner texto="Cargando el cierre" />
-        </div>
+        <Cargando texto="Cargando el cierre" />
       ) : respuesta.error ? (
         <div className="flex flex-col gap-4">
           <Alert variante="error" titulo="No pudimos cargar el cierre">

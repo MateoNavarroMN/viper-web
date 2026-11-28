@@ -4,7 +4,7 @@ import { get } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import EmptyState from '../../../../shared/components/EmptyState'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import Tabs from '../../../../shared/components/Tabs'
 import MisInscripciones from '../components/MisInscripciones'
 import { ETIQUETA_DISCIPLINA, ETIQUETA_FORMATO, precio, rangoFechas } from '../torneos'
@@ -92,9 +92,7 @@ function Disponibles() {
   }
   if (!torneos || cargando) {
     return (
-      <div className="py-16 flex justify-center">
-        <Spinner texto="Cargando torneos" />
-      </div>
+      <Cargando texto="Cargando torneos" variante="tarjetas"/>
     )
   }
   if (torneos.length === 0) {

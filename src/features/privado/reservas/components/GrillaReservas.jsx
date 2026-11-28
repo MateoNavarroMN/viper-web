@@ -5,7 +5,7 @@ import Badge from '../../../../shared/components/Badge'
 import BottomSheet from '../../../../shared/components/BottomSheet'
 import Button from '../../../../shared/components/Button'
 import EmptyState from '../../../../shared/components/EmptyState'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import Tabs from '../../../../shared/components/Tabs'
 import { useMediaQuery } from '../../../../shared/hooks/useMediaQuery'
 import { useAuth } from '../../auth/useAuth'
@@ -222,7 +222,7 @@ export default function GrillaReservas() {
           <button type="button" onClick={reintentar} className="underline font-semibold cursor-pointer">Reintentar</button>
         </Alert>
       ) : cargando ? (
-        <div className="py-16 flex justify-center"><Spinner texto="Cargando la grilla" /></div>
+        <Cargando texto="Cargando la grilla" />
       ) : canchas.length === 0 ? (
         <EmptyState titulo="No hay canchas disponibles" descripcion="El club no tiene canchas activas para este deporte." />
       ) : (

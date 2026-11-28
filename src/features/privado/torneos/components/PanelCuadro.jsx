@@ -4,7 +4,7 @@ import { get } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
 import EmptyState from '../../../../shared/components/EmptyState'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import Tabs from '../../../../shared/components/Tabs'
 import { crucesDePrimeraRonda, eliminatoriaConResultados } from '../fase'
 import { motivoSinCorreccion } from '../resultado'
@@ -77,9 +77,7 @@ export default function PanelCuadro({ torneo, puedeGestionar, faseInicial = 'zon
     contenido = <Alert variante="info">El torneo se canceló antes de generar el cuadro.</Alert>
   } else if (!actual) {
     contenido = (
-      <div className="py-16 flex justify-center">
-        <Spinner texto="Cargando cuadro" />
-      </div>
+      <Cargando texto="Cargando cuadro" variante="detalle" />
     )
   } else if (actual.error) {
     contenido = (

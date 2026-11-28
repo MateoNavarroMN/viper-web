@@ -3,7 +3,7 @@ import { Link, useNavigate, useParams } from 'react-router-dom'
 import { get, post } from '../../../../shared/api/client'
 import Alert from '../../../../shared/components/Alert'
 import Button from '../../../../shared/components/Button'
-import Spinner from '../../../../shared/components/Spinner'
+import Cargando from '../../../../shared/components/Cargando'
 import { useToast } from '../../../../shared/hooks/useToast'
 import ArchivoBloqueado from '../components/ArchivoBloqueado'
 import ResumenArchivo from '../components/ResumenArchivo'
@@ -124,7 +124,7 @@ export default function ArchivarTorneo() {
     </div>
   )
 
-  if (!actual) return pantalla(<div className="py-16 flex justify-center"><Spinner texto="Cargando resumen" /></div>)
+  if (!actual) return pantalla(<Cargando texto="Cargando resumen" />)
 
   const { resumen, error } = actual
   if (error) {
