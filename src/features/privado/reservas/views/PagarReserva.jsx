@@ -1,13 +1,14 @@
 import { useState } from 'react'
-import { Link, useNavigate, useParams } from 'react-router-dom'
-import Button from '../../../../shared/components/Button'
+import { useNavigate, useParams } from 'react-router-dom'
 import Alert from '../../../../shared/components/Alert'
+import Button from '../../../../shared/components/Button'
 import EmptyState from '../../../../shared/components/EmptyState'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import Spinner from '../../../../shared/components/Spinner'
-import PagoEnLinea from '../../pagos/components/PagoEnLinea'
-import ResumenDelPago from '../../pagos/components/ResumenDelPago'
+import { useToast } from '../../../../shared/hooks/useToast'
+import PantallaDePago from '../../pagos/components/PantallaDePago'
 import { ETIQUETA_DISCIPLINA, fechaLarga, precio } from '../../torneos/torneos'
+import CancelarReserva from '../components/CancelarReserva'
 import { fechaHoraCorta } from '../reservas'
 import { useReserva } from '../useReserva'
 
@@ -25,12 +26,14 @@ const motivoNoPagable = (reserva, ahora) => {
   return null
 }
 
-// Pantalla «Pagar reserva»: el Jugador elige pagar en línea con Mercado Pago o en recepción. Al pagar en línea se lo lleva al entorno de
-// pago de Mercado Pago y vuelve a Viper al terminar. Se llega desde la solicitud de reserva y desde «Mis reservas».
+// Pantalla «Pagar reserva»: el Jugador elige pagar en línea con Mercado Pago o en recepción, o cancela la reserva si ya no la quiere.
+// Se llega desde la solicitud de reserva y desde «Mis reservas».
 export default function PagarReserva() {
   const { reservaId } = useParams()
   const navigate = useNavigate()
+  const { mostrarToast } = useToast()
   const [ahora] = useState(() => Date.now())
+  const [cancelando, setCancelando] = useState(false)
   const valido = REGEX_ID.test(reservaId ?? '')
   const { cargando, error, reserva, noExiste, reintentar } = useReserva(valido ? reservaId : '')
   const volver = () => navigate(MIS_RESERVAS)
@@ -49,55 +52,49 @@ export default function PagarReserva() {
   }
 
   const motivo = motivoNoPagable(reserva, ahora)
-  const titulo = `${reserva.cancha.nombre} · ${fechaLarga(reserva.fecha)} · ${reserva.horaInicio} a ${reserva.horaFin}`
   const total = precio(reserva.precioAplicado ?? 0)
+  const lineas = [`${ETIQUETA_DISCIPLINA[reserva.cancha.deporte]} · ${reserva.cancha.tipoSuperficie}`]
+  if (reserva.estado === 'PENDIENTE' && reserva.expiracionPago && !motivo) lineas.push(`Vence el ${fechaHoraCorta(reserva.expiracionPago)} · Después se libera la franja`)
 
   return (
-    <div className="flex flex-col gap-6 max-w-5xl">
-      <div>
-        <Link to={MIS_RESERVAS} className="text-sm text-texto-suave hover:text-viper transition-colors">← Volver a mis reservas</Link>
-        <h1 className="font-outfit text-[28px] font-bold mt-2">Pagar reserva</h1>
-        <p className="text-texto-suave mt-1">{motivo ? 'Esta reserva no se puede pagar ahora.' : 'Elegí cómo abonar tu reserva pendiente.'}</p>
-      </div>
-
-      <div className="grid gap-6 lg:grid-cols-[1fr_340px] items-start">
-        <div className="flex flex-col gap-4 lg:col-start-1 lg:row-start-1">
-          <section aria-label="Reserva a pagar" className="bg-panel border border-gray-800 rounded-2xl p-5 flex flex-col gap-2">
-            <h2 className="text-xs font-semibold tracking-wide text-texto-suave uppercase">Reserva a pagar</h2>
-            <div className="flex flex-wrap items-start justify-between gap-2">
-              <p className="font-outfit text-lg font-bold">{titulo}</p>
-              <EstadoBadge tipo="reserva" estado={motivo && reserva.estado === 'PENDIENTE' ? 'EXPIRADA' : reserva.estado} />
-            </div>
-            <p className="text-sm text-texto-suave">{ETIQUETA_DISCIPLINA[reserva.cancha.deporte]} · {reserva.cancha.tipoSuperficie}</p>
-            {reserva.estado === 'PENDIENTE' && reserva.expiracionPago && !motivo && (
-              <p className="text-sm text-texto-suave">Vence el {fechaHoraCorta(reserva.expiracionPago)} · Después se libera la franja</p>
-            )}
-            <p className="text-xl font-bold text-viper">{total}</p>
-          </section>
-
-          {motivo ? (
-            <section aria-label="No se puede iniciar el pago" className="flex flex-col gap-4">
-              <Alert variante="advertencia" titulo="No se puede iniciar el pago">{motivo}</Alert>
-              <div className="flex justify-end"><Button onClick={volver}>Volver a mis reservas</Button></div>
-            </section>
-          ) : (
-            <PagoEnLinea concepto="RESERVA" origenId={reserva.id} total={total} nombreOrigen="reserva" onRecepcion={volver} onVolver={volver} />
-          )}
-        </div>
-
-        {!motivo && (
-          <div className="lg:col-start-2 lg:row-start-1">
-            <ResumenDelPago
-              filas={[
-                { titulo: 'Concepto', valor: 'Reserva' },
-                { titulo: 'Cancha', valor: reserva.cancha.nombre },
-                { titulo: 'Fecha y hora', valor: `${fechaLarga(reserva.fecha)} · ${reserva.horaInicio}` },
-              ]}
-              total={total}
-            />
-          </div>
-        )}
-      </div>
-    </div>
+    <>
+      <PantallaDePago
+        concepto="RESERVA"
+        origenId={reserva.id}
+        nombreOrigen="reserva"
+        titulo="Pagar reserva"
+        subtitulo={{ pagable: 'Elegí cómo abonar tu reserva pendiente.', noPagable: 'Esta reserva no se puede pagar ahora.' }}
+        volverA={MIS_RESERVAS}
+        textoVolver="Volver a mis reservas"
+        etiquetaOrigen="Reserva a pagar"
+        tituloOrigen={`${reserva.cancha.nombre} · ${fechaLarga(reserva.fecha)} · ${reserva.horaInicio} a ${reserva.horaFin}`}
+        lineas={lineas}
+        insignia={<EstadoBadge tipo="reserva" estado={motivo && reserva.estado === 'PENDIENTE' ? 'EXPIRADA' : reserva.estado} />}
+        total={total}
+        filas={[
+          { titulo: 'Concepto', valor: 'Reserva' },
+          { titulo: 'Cancha', valor: reserva.cancha.nombre },
+          { titulo: 'Fecha y hora', valor: `${fechaLarga(reserva.fecha)} · ${reserva.horaInicio}` },
+        ]}
+        motivo={motivo}
+        cancelar={motivo || reserva.acciones?.cancelar?.permitido === false ? undefined : { texto: 'Cancelar reserva', ayuda: '¿No vas a pagar? Cancelá la reserva y dejá libre la franja.', onClick: () => setCancelando(true) }}
+      />
+      {cancelando && (
+        <CancelarReserva
+          reserva={reserva}
+          personal={false}
+          onCerrar={() => setCancelando(false)}
+          onCancelada={(r) => {
+            mostrarToast(r.mensaje)
+            volver()
+          }}
+          onRechazada={(mensaje) => {
+            setCancelando(false)
+            mostrarToast(mensaje, 'advertencia')
+            volver()
+          }}
+        />
+      )}
+    </>
   )
 }

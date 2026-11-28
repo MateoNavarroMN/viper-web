@@ -14,8 +14,9 @@ import ResumenDelPago from './ResumenDelPago'
 //  · tituloOrigen, lineas   nombre de lo que se paga y renglones de detalle (texto)
 //  · insignia               estado de lo que se paga (opcional)
 //  · total, filas           importe ya formateado y filas del resumen [{ titulo, valor }]
+//  · cancelar               opcional: { texto, ayuda, onClick } agrega, debajo de los medios de pago, la opción de no pagar y cancelar lo que se iba a pagar
 export default function PantallaDePago({
-  concepto, origenId, titulo, subtitulo, volverA, textoVolver, etiquetaOrigen, tituloOrigen, lineas = [], insignia, total, filas, motivo, nombreOrigen,
+  concepto, origenId, titulo, subtitulo, volverA, textoVolver, etiquetaOrigen, tituloOrigen, lineas = [], insignia, total, filas, motivo, nombreOrigen, cancelar,
 }) {
   const navigate = useNavigate()
   const volver = () => navigate(volverA)
@@ -46,7 +47,15 @@ export default function PantallaDePago({
               <div className="flex justify-end"><Button onClick={volver}>{textoVolver}</Button></div>
             </section>
           ) : (
-            <PagoEnLinea concepto={concepto} origenId={origenId} total={total} nombreOrigen={nombreOrigen} textoVolver={textoVolver} onRecepcion={volver} onVolver={volver} />
+            <>
+              <PagoEnLinea concepto={concepto} origenId={origenId} total={total} nombreOrigen={nombreOrigen} textoVolver={textoVolver} onRecepcion={volver} onVolver={volver} />
+              {cancelar && (
+                <section aria-label="Cancelar" className="bg-panel border border-gray-800 rounded-2xl p-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                  <p className="text-sm text-texto-suave">{cancelar.ayuda}</p>
+                  <Button variante="peligro-borde" onClick={cancelar.onClick} className="sm:shrink-0">{cancelar.texto}</Button>
+                </section>
+              )}
+            </>
           )}
         </div>
 

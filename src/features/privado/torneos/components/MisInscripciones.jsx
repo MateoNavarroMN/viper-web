@@ -8,8 +8,11 @@ import EmptyState from '../../../../shared/components/EmptyState'
 import EstadoBadge from '../../../../shared/components/EstadoBadge'
 import Spinner from '../../../../shared/components/Spinner'
 import { ETIQUETA_DISCIPLINA, rangoFechas } from '../torneos'
+import CancelarInscripcion from './CancelarInscripcion'
 
 const RUTA = '/portal/torneos'
+// Con el cuadro armado ya no se puede cancelar la inscripción
+const ESTADOS_QUE_ADMITEN_CANCELAR = ['INSCRIPCIONES_ABIERTAS', 'INSCRIPCIONES_CERRADAS']
 
 // '2026-11-03T23:00:00.000Z' → '03/11 · 20:00' (hora local)
 const venceEl = (iso) => {
@@ -29,11 +32,13 @@ const subtitulo = (i) => {
   return partes.join(' · ')
 }
 
-function Tarjeta({ inscripcion: i }) {
+function Tarjeta({ inscripcion: i, onCancelar }) {
   const navigate = useNavigate()
   const anulada = i.estado === 'ANULADA'
   // Paga en línea quien hizo la inscripción (en Pádel, el titular), mientras esté pendiente y vigente
   const puedePagar = !anulada && i.estadoPago === 'PENDIENTE' && i.esTitular
+  // Quien se inscribió puede cancelar mientras no pagó y el torneo no tenga el cuadro armado
+  const puedeCancelar = puedePagar && ESTADOS_QUE_ADMITEN_CANCELAR.includes(i.torneo.estado)
   return (
     <li className={`flex flex-col bg-panel border border-gray-800 hover:border-viper focus-within:border-viper rounded-2xl transition-colors ${anulada ? 'opacity-70' : ''}`}>
       <Link
@@ -64,8 +69,9 @@ function Tarjeta({ inscripcion: i }) {
         )}
       </Link>
       {puedePagar && (
-        <div className="px-5 pb-5">
+        <div className="px-5 pb-5 flex flex-col sm:flex-row gap-3">
           <Button onClick={() => navigate(`/portal/inscripciones/${i.id}/pagar`)} className="w-full sm:w-auto">Pagar en línea</Button>
+          {puedeCancelar && <Button variante="peligro-borde" onClick={() => onCancelar(i)} className="w-full sm:w-auto">Cancelar inscripción</Button>}
         </div>
       )}
     </li>
@@ -77,6 +83,8 @@ function Tarjeta({ inscripcion: i }) {
 export default function MisInscripciones() {
   const [reintento, setReintento] = useState(0)
   const [resultado, setResultado] = useState(null) // { clave, inscripciones, error }
+  const [cancelando, setCancelando] = useState(null) // la inscripción que se está por cancelar
+  const [aviso, setAviso] = useState(null) // { variante, mensaje } de lo último que pasó al cancelar
   const clave = String(reintento)
   const cargando = resultado?.clave !== clave
   const error = resultado?.clave === clave ? resultado.error : null
@@ -123,8 +131,27 @@ export default function MisInscripciones() {
     )
   }
   return (
-    <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {inscripciones.map((i) => <Tarjeta key={i.id} inscripcion={i} />)}
-    </ul>
+    <div className="flex flex-col gap-4">
+      {aviso && <Alert variante={aviso.variante}>{aviso.mensaje}</Alert>}
+      <ul className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        {inscripciones.map((i) => <Tarjeta key={i.id} inscripcion={i} onCancelar={setCancelando} />)}
+      </ul>
+      {cancelando && (
+        <CancelarInscripcion
+          inscripcion={cancelando}
+          onCerrar={() => setCancelando(null)}
+          onCancelada={(r) => {
+            setCancelando(null)
+            setAviso({ variante: 'exito', mensaje: r.mensaje })
+            recargar()
+          }}
+          onRechazada={(mensaje) => {
+            setCancelando(null)
+            setAviso({ variante: 'advertencia', mensaje })
+            recargar()
+          }}
+        />
+      )}
+    </div>
   )
 }
