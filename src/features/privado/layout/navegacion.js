@@ -152,25 +152,40 @@ export const PANTALLAS = {
   },
 }
 
-// Orden del menú lateral según el rol. Cada rol ve solo lo suyo, agrupado por lo que hace durante el día: lo que más usa primero y lo
-// que se toca poco (configuración, usuarios) al final. «Mi cuenta» va siempre última. La primera entrada es la pantalla a la que
-// entra al iniciar sesión (`rutaInicio` en auth/rutaInicio.js): Jugador → Inicio, Recepcionista → Reservas, Organizador → Torneos y Ligas,
-// Administrador → Dashboard.
-//   Jugador:       Inicio · Reservas · Torneos · Ranking · Tienda · Novedades · Mi cuenta
-//   Recepcionista: turnos (Reservas, Alquileres fijos, Calendario) · torneos (Inscripciones) · club (Socios y cuotas, Tienda, Caja) · Ranking
-//   Organizador:   Torneos y Ligas · Inscripciones · Calendario · Ranking · Reglas de puntuación (las reglas junto al ranking que afectan)
-//   Administrador: Dashboard · turnos y canchas · torneos y ranking · socios, tienda, caja y Reportes · Comunicados · Usuarios
-export const ORDEN_MENU_POR_ROL = {
-  JUGADOR: ['inicio', 'reservas', 'torneos', 'ranking', 'tiendaJugador', 'novedades', 'perfil'],
-  RECEPCIONISTA: ['reservasClub', 'alquileresFijos', 'calendario', 'inscripciones', 'socios', 'tienda', 'caja', 'ranking', 'perfil'],
-  ORGANIZADOR: ['gestionTorneos', 'inscripciones', 'calendario', 'ranking', 'reglasPuntuacion', 'perfil'],
+// Menú lateral según el rol: cada rol ve solo lo suyo, agrupado por categorías que se pueden plegar (como el menú de una guía de
+// componentes). Un grupo con `titulo: null` va suelto, sin encabezado. Lo que más se usa va primero y lo que se toca poco
+// (configuración, usuarios) al final. «Mi cuenta» va siempre última. La pantalla a la que entra cada rol al iniciar sesión no sale de
+// acá sino de `rutaInicio` (auth/rutaInicio.js): Jugador → Inicio, Recepcionista → Reservas, Organizador → Torneos y Ligas, Administrador → Dashboard.
+//   Jugador:       Inicio · Mi actividad (Reservas, Torneos, Ranking) · Club (Tienda, Novedades) · Mi cuenta
+//   Recepcionista: Turnos (Reservas, Alquileres fijos, Calendario) · Torneos (Inscripciones, Ranking) · Club (Socios y cuotas, Tienda, Caja) · Mi cuenta
+//   Organizador:   Torneos (Torneos y Ligas, Inscripciones, Calendario) · Ranking (Ranking, Reglas de puntuación) · Mi cuenta
+//   Administrador: Dashboard · Turnos y canchas · Torneos y ranking · Club (Socios y cuotas, Tienda, Caja, Reportes) · Administración (Comunicados, Usuarios) · Mi cuenta
+const grupo = (titulo, ...pantallas) => ({ titulo, pantallas })
+export const MENU_POR_ROL = {
+  JUGADOR: [
+    grupo(null, 'inicio'),
+    grupo('Mi actividad', 'reservas', 'torneos', 'ranking'),
+    grupo('Club', 'tiendaJugador', 'novedades'),
+    grupo(null, 'perfil'),
+  ],
+  RECEPCIONISTA: [
+    grupo('Turnos', 'reservasClub', 'alquileresFijos', 'calendario'),
+    grupo('Torneos', 'inscripciones', 'ranking'),
+    grupo('Club', 'socios', 'tienda', 'caja'),
+    grupo(null, 'perfil'),
+  ],
+  ORGANIZADOR: [
+    grupo('Torneos', 'gestionTorneos', 'inscripciones', 'calendario'),
+    grupo('Ranking', 'ranking', 'reglasPuntuacion'),
+    grupo(null, 'perfil'),
+  ],
   ADMINISTRADOR: [
-    'dashboard',
-    'reservasClub', 'alquileresFijos', 'calendario', 'canchas',
-    'gestionTorneos', 'inscripciones', 'ranking', 'reglasPuntuacion',
-    'socios', 'tienda', 'caja', 'reportes',
-    'comunicados', 'usuarios',
-    'perfil',
+    grupo(null, 'dashboard'),
+    grupo('Turnos y canchas', 'reservasClub', 'alquileresFijos', 'calendario', 'canchas'),
+    grupo('Torneos y ranking', 'gestionTorneos', 'inscripciones', 'ranking', 'reglasPuntuacion'),
+    grupo('Club', 'socios', 'tienda', 'caja', 'reportes'),
+    grupo('Administración', 'comunicados', 'usuarios'),
+    grupo(null, 'perfil'),
   ],
 }
 
