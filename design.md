@@ -16,17 +16,17 @@ Definidos en `@theme` y alimentados por variables CSS en `:root` (modo oscuro po
 
 | Clase Tailwind | Variable | Oscuro | Claro | Uso |
 |---|---|---|---|---|
-| `bg-fondo` | `--bg-color` | `#09090B` | `#F3F4F6` | Fondo de página, fondo de contenedores de icono |
-| `bg-panel` | `--surface-color` | `#18181B` | `#FFFFFF` | Tarjetas, footer, menú móvil, modales |
+| `bg-fondo` | `--bg-color` | `#161618` | `#F3F4F6` | Fondo de página, fondo de contenedores de icono |
+| `bg-panel` | `--surface-color` | `#1F1F21` | `#FFFFFF` | Tarjetas, footer, menú móvil, modales |
 | `text-viper` / `bg-viper` / `border-viper` | `--primary-color` | `#10B981` | `#047857` | Color de marca, acentos, CTA |
 | `bg-viper-hover` | `--primary-hover` | `#059669` | `#065F46` | Hover del botón primario |
-| `text-texto` | `--text-main` | `#FDFEFF` | `#0F172A` | Texto principal (blanco roto: el cuerpo va en peso 300, así que es más claro que antes, sin llegar a blanco puro) |
-| `text-texto-suave` | `--text-muted` | `#C4CDDA` | `#64748B` | Texto secundario, descripciones, links de nav |
-| `text-error` / `border-error` / `bg-error` / `bg-error/10` | `--error-color` | `#EF4444` | `#DC2626` | Errores de formulario, botón de peligro, estados negativos (cancelado, anulado) |
+| `text-texto` | `--text-main` | `#F5F5F6` | `#0F172A` | Texto principal (blanco roto, sin llegar a blanco puro) |
+| `text-texto-suave` | `--text-muted` | `#A2A3A5` | `#566377` | Texto secundario, descripciones, links de nav |
+| `text-error` / `border-error` / `bg-error` / `bg-error/10` | `--error-color` | `#F87171` | `#DC2626` | Errores de formulario, botón de peligro, estados negativos (cancelado, anulado) |
 | `text-exito` / `border-exito` / `bg-exito/15` | `--success-color` | `#10B981` | `#047857` | Confirmaciones y estados positivos (activa, pagado, inscripciones abiertas). Es el mismo verde de marca |
-| `text-advertencia` / `bg-advertencia` / `bg-advertencia/15` | `--warning-color` | `#F59E0B` | `#B45309` | Avisos y estados que piden atención (pago pendiente, inscripciones cerradas, W.O.), botón de advertencia |
-| `text-info` / `border-info` / `bg-info/10` | `--info-color` | `#3B82F6` | `#2563EB` | Mensajes informativos y estado "En curso" |
-| `text-violeta` / `bg-violeta/15` | `--violet-color` | `#8B5CF6` | `#7C3AED` | Estado "Finalizado" y rol Organizador |
+| `text-advertencia` / `bg-advertencia` / `bg-advertencia/15` | `--warning-color` | `#FBBF24` | `#B45309` | Avisos y estados que piden atención (pago pendiente, inscripciones cerradas, W.O.), botón de advertencia |
+| `text-info` / `border-info` / `bg-info/10` | `--info-color` | `#60A5FA` | `#2563EB` | Mensajes informativos y estado "En curso" |
+| `text-violeta` / `bg-violeta/15` | `--violet-color` | `#A78BFA` | `#7C3AED` | Estado "Finalizado" y rol Organizador |
 
 Los tokens generan todas las utilidades de Tailwind (`bg-`, `text-`, `border-`, `ring-`, etc.) y admiten opacidad: `bg-fondo/90`, `bg-viper/20`, `bg-panel/85`.
 
@@ -38,12 +38,13 @@ Solo estos, solo para los usos indicados:
 |---|---|
 | `border-gray-800` | Bordes de navbar, footer, tarjetas, divisores del menú móvil |
 | `border-gray-700` | Borde del contenedor de icono dentro de tarjeta |
-| `text-white` | Texto sobre el botón de peligro sólido (`bg-error`) |
+| `text-sobre-error` | Texto del botón de peligro sólido (`bg-error`). Token `--on-error`: negro en oscuro (el rojo claro del oscuro no sostiene texto blanco), blanco en claro |
+| `text-black/70` | Solo el mensaje de error dentro del recuadro blanco del QR de pago (`CobroConEnlace`): ese fondo es blanco en los dos modos |
 | `text-sobre-viper` | Texto e íconos sobre un fondo verde de marca (`bg-viper`: botón primario, día de hoy del calendario, tilde del `Checkbox`, pestaña activa de `ToggleVista`). Token `--on-primary`: negro en oscuro, blanco en claro. **No se usa `text-black` en las pantallas privadas**: en modo claro quedaría negro sobre verde profundo |
 | `text-sobre-advertencia` | Texto del botón de advertencia (`bg-advertencia`). Token `--on-warning`: negro en oscuro, blanco en claro |
 | `bg-black/60` | Overlay del menú móvil y de los modales |
 
-> Modo claro: lo activa el botón del header de las pantallas privadas (hook `useTema`, clave `viper_tema` en `localStorage`; las pantallas públicas y el acceso son siempre oscuras). `.tema-claro` redefine los tokens y también `--color-gray-800/700/600`, así los bordes y fondos de apoyo (`border-gray-800`, `bg-gray-800`…) se aclaran sin tocar los componentes. En claro el verde de marca es `#047857` (hover `#065F46`), el de éxito `#047857` y el de advertencia `#B45309`: los de oscuro (`#10B981`, `#F59E0B`) sobre blanco no llegan al contraste mínimo en texto chico. El texto sobre fondos de marca no se fija en negro: usa `text-sobre-viper` / `text-sobre-advertencia`. Los resplandores (`--glow-primary`, `--glow-icon`) se atenúan en claro y se usan como `shadow-[0_0_20px_var(--glow-primary)]`. Los colores de los torneos en el calendario (`calendario.js`) son tonos medios que se leen sobre fondo oscuro y claro. Los campos de fecha no fijan `color-scheme`: lo heredan.
+> Modo claro: lo activa el botón del header de las pantallas privadas (hook `useTema`, clave `viper_tema` en `localStorage`; las pantallas públicas y el acceso son siempre oscuras). `.tema-claro` redefine los tokens y también `--color-gray-800/700/600`, así los bordes y fondos de apoyo (`border-gray-800`, `bg-gray-800`…) se aclaran sin tocar los componentes. En claro el verde de marca es `#047857` (hover `#065F46`), el de éxito `#047857` y el de advertencia `#B45309`: los de oscuro (`#10B981`, `#FBBF24`) sobre blanco no llegan al contraste mínimo en texto chico. El texto sobre fondos de marca no se fija en negro: usa `text-sobre-viper` / `text-sobre-advertencia`. Los resplandores (`--glow-primary`, `--glow-icon`) se atenúan en claro y se usan como `shadow-[0_0_20px_var(--glow-primary)]`. Los colores de los torneos en el calendario (`calendario.js`) son tonos medios que se leen sobre fondo oscuro y claro. Los campos de fecha no fijan `color-scheme`: lo heredan.
 
 ### 1.3 Valores literales permitidos (no son clases de color)
 
@@ -52,12 +53,13 @@ Solo estos, solo para los usos indicados:
 | `rgba(16,185,129,0.3)` | Sombra de glow del botón primario |
 | `rgba(16,185,129,0.5)` | `drop-shadow` de iconos de tarjeta |
 | `#10B981` | Solo dentro de SVG (`HeroBall3D`), porque el atributo SVG no resuelve tokens |
-| `#09090B` | `<meta name="theme-color">` |
+| `#161618` | `<meta name="theme-color">` y `background_color` / `theme_color` del manifest de la PWA |
 
 ### 1.4 Reglas
 
 - Texto principal: `text-texto` (o heredado de `body`). Secundario: `text-texto-suave`. Acento: `text-viper`.
-- Nunca usar `text-white` (salvo sobre `bg-error`, ver 1.2), `bg-black`, `bg-green-*`, `bg-emerald-*`, `text-gray-*` ni hex sueltos en JSX.
+- Nunca usar `text-white`, `text-black` (salvo en la landing y en el QR, ver 1.2), `bg-black`, `bg-green-*`, `bg-emerald-*`, `text-gray-*` ni hex sueltos en JSX.
+- `Avatar` (Blobatar): los colores no salen de la librería. Cada usuario recibe uno de nueve colores pastel (verde `#86D9B4`, azul `#93C5FD`, ámbar `#F5D98B`, rojo `#FCA5A5`, violeta `#C4B5FD`, turquesa `#99E0D6`, cian `#A5E6F2`, índigo `#A5B4FC` y naranja `#FDBA74`) elegido por su semilla; son solo para avatares, no son tokens de la interfaz, con los ojos en `#161618`; se pasan con la opción `palette` (`head`, `eye`). La opción `colors` no existe en Blobatar y se ignora.
 - El acento verde se usa con moderación: palabra clave de un título, CTA, bordes en hover, iconos.
 
 ---
@@ -190,7 +192,7 @@ Se importan desde `shared/components`; las pantallas no repiten estas clases. To
 
 | Componente | Uso y props principales |
 |---|---|
-| `Button` | `variante`: `primario` (4.1), `secundario` (4.2), `neutro` (`bg-panel border border-gray-800`, para "Volver" / "Seguir editando"), `peligro` (`bg-error text-white`, sólido), `peligro-borde` (`bg-error/10 border border-error/60 text-error`, para «Bloquear usuario»), `advertencia` (`bg-advertencia text-sobre-advertencia`, sólido). `tamano`: `grande` / `compacto`. `cargando` muestra un spinner y deshabilita.  |
+| `Button` | `variante`: `primario` (4.1), `secundario` (4.2), `neutro` (`bg-panel border border-gray-800`, para "Volver" / "Seguir editando"), `peligro` (`bg-error text-sobre-error`, sólido), `peligro-borde` (`bg-error/10 border border-error/60 text-error`, para «Bloquear usuario»), `advertencia` (`bg-advertencia text-sobre-advertencia`, sólido). `tamano`: `grande` / `compacto`. `cargando` muestra un spinner y deshabilita.  |
 | `Input` / `Select` | `w-full bg-fondo border rounded-lg px-4 py-3`; borde `border-gray-800`, en foco `border-viper`, con `error` `border-error`. `Select` recibe `opciones: [{ valor, texto }]`. |
 | `FormField` | Etiqueta arriba (`font-medium`; con `requerido` suma un asterisco `text-viper`), campo, y debajo el error (`text-error text-sm`, `role="alert"`) o la ayuda (`text-texto-suave text-sm`). |
 | `PasswordInput` | `Input` de contraseña con botón de ojo (`text-texto-suave hover:text-texto`) para mostrarla u ocultarla. Mismas props que `Input`. |
@@ -593,7 +595,7 @@ Sin pantalla en Figma. Se abre con «Ver detalle» en cada inscripción del pane
 - Tono visual: oscuro, deportivo-tecnológico, un solo acento verde esmeralda.
 - Idioma de la UI: español. Atributo `lang="es"`.
 - Iconografía: SVG en línea, estilo outline (estilo Lucide/Feather), 24×24, `strokeWidth="2"`.
-- Favicon: `/favicon.svg` (corte pequeño) con `/favicon.ico` de respaldo y `/apple-touch-icon.png`. Meta PWA: `theme-color #09090B`.
+- Favicon: `/favicon.svg` (corte pequeño) con `/favicon.ico` de respaldo y `/apple-touch-icon.png`. Meta PWA: `theme-color #161618`. El fondo oscuro de los íconos del logo es `#161618`.
 
 ### 6.1 Logo
 

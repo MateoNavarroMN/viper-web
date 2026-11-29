@@ -14,8 +14,8 @@ export default defineConfig({
         name: 'Viper',
         short_name: 'Viper',
         description: 'Sistema Integral de Gestión Deportiva',
-        theme_color: '#09090B',
-        background_color: '#09090B',
+        theme_color: '#161618',
+        background_color: '#161618',
         lang: 'es',
         display: 'standalone', // Hace que al abrirse no se vea la barra de direcciones del navegador
         // Íconos de la guía del logo: el común y el adaptable de Android van por separado

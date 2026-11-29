@@ -5,7 +5,7 @@ const VARIANTES = {
         'bg-viper hover:bg-viper-hover text-sobre-viper shadow-[0_0_20px_var(--glow-primary)]',
     secundario: 'bg-transparent border border-viper text-viper hover:bg-viper/20',
     neutro: 'bg-panel border border-gray-800 text-texto hover:border-viper',
-    peligro: 'bg-error hover:bg-error/90 text-white',
+    peligro: 'bg-error hover:bg-error/90 text-sobre-error',
     'peligro-borde': 'bg-error/10 border border-error/60 text-error hover:bg-error/20',
     advertencia: 'bg-advertencia hover:bg-advertencia/90 text-sobre-advertencia',
 }

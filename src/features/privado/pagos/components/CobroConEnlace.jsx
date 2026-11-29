@@ -103,7 +103,7 @@ export default function CobroConEnlace({ concepto = 'CUOTA', pago, detalle, mont
 
       <div className="flex justify-center">
         <div className="bg-white rounded-xl p-2 size-[256px] flex items-center justify-center">
-          {qr ? <img src={qr} alt={`Código QR para pagar ${texto.de} en Mercado Pago`} width="240" height="240" /> : qr === '' ? <span className="text-sm text-gray-700 text-center px-4">No pudimos generar el código: usá el enlace.</span> : <Spinner texto="Generando el código" />}
+          {qr ? <img src={qr} alt={`Código QR para pagar ${texto.de} en Mercado Pago`} width="240" height="240" /> : qr === '' ? <span className="text-sm text-black/70 text-center px-4">No pudimos generar el código: usá el enlace.</span> : <Spinner texto="Generando el código" />}
         </div>
       </div>
 

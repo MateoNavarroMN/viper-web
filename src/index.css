@@ -8,6 +8,7 @@
   --color-viper-hover: var(--primary-hover);
   --color-sobre-viper: var(--on-primary);
   --color-sobre-advertencia: var(--on-warning);
+  --color-sobre-error: var(--on-error);
 
   --color-texto: var(--text-main);
   --color-texto-suave: var(--text-muted);
@@ -29,36 +30,42 @@
 :root {
   /* Las barras de desplazamiento y los controles del navegador (calendario, listas) salen oscuros, no blancos */
   color-scheme: dark;
-  --bg-color: #09090B;
+  --bg-color: #161618;
   /* Fondo súper oscuro */
-  --surface-color: #18181B;
+  --surface-color: #1F1F21;
   /* Tarjetas y modales */
   --primary-color: #10B981;
   /* El Verde profesional */
   --primary-hover: #059669;
   /* Verde un poco más oscuro para cuando pasas el mouse */
-  --text-main: #FDFEFF;
+  --text-main: #F5F5F6;
   /* Texto blanco roto, un poco más claro porque el cuerpo va en peso 300 (no llega a blanco puro: encandila) */
-  --text-muted: #C4CDDA;
+  --text-muted: #A2A3A5;
   /* Texto gris, más claro que antes por la misma razón */
 
-  --error-color: #EF4444;
+  --error-color: #F87171;
   /* Errores y acciones peligrosas */
   --success-color: #10B981;
   /* Confirmaciones y estados positivos (mismo verde de marca) */
-  --warning-color: #F59E0B;
+  --warning-color: #FBBF24;
   /* Avisos y estados que requieren atención */
-  --info-color: #3B82F6;
+  --info-color: #60A5FA;
   /* Mensajes informativos, estado "En curso" */
-  --violet-color: #8B5CF6;
+  --violet-color: #A78BFA;
   /* Estado "Finalizado", rol Organizador */
 
   --on-warning: #000000;
+  --on-error: #000000;
   --on-primary: #000000;
   /* Texto sobre el verde de marca: negro en oscuro (el verde claro lo pide) */
   --glow-primary: rgba(16, 185, 129, 0.3);
   /* Resplandor verde de los botones principales */
   --glow-icon: rgba(16, 185, 129, 0.5);
+
+  /* Paleta de grises nueva: bordes y fondos de apoyo del oscuro */
+  --color-gray-800: #2C2C2E;
+  --color-gray-700: #3A3A3D;
+  --color-gray-600: #55565A;
   /* Resplandor de los íconos de las pantallas vacías */
 }
 
@@ -76,7 +83,7 @@
   --primary-hover: #065F46;
   --text-main: #0F172A;
   /* Texto casi negro */
-  --text-muted: #64748B;
+  --text-muted: #566377;
 
   --error-color: #DC2626;
   --success-color: #047857;
@@ -86,6 +93,7 @@
   --violet-color: #7C3AED;
 
   --on-warning: #FFFFFF;
+  --on-error: #FFFFFF;
   --on-primary: #FFFFFF;
   /* Texto blanco sobre el verde profundo */
   --glow-primary: rgba(4, 120, 87, 0.18);
