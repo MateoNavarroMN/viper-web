@@ -6,7 +6,7 @@ import Cargando from '../../../shared/components/Cargando'
 import EmptyState from '../../../shared/components/EmptyState'
 import Paginacion from '../../../shared/components/Paginacion'
 import { useCierreFlotante } from '../../../shared/hooks/useCierreFlotante'
-import { haceCuanto } from './tiempo'
+import { haceCuanto } from '../portal/portal'
 import { marcarLeida, marcarTodasLeidas, useNotificaciones } from './useNotificaciones'
 
 const POR_PAGINA = 6

@@ -9,8 +9,8 @@ import Cargando from '../../../../shared/components/Cargando'
 import { useAuth } from '../../auth/useAuth'
 import HistorialPuntos from '../components/HistorialPuntos'
 import { DISCIPLINAS, nombreCompleto, rutaRanking } from '../ranking'
+import { numero } from '../../../../shared/utils/formato'
 
-const FORMATO = new Intl.NumberFormat('es-AR')
 const SIN_TOPE = 999999
 const VOLVER = 'font-outfit hidden sm:inline-flex items-center justify-center px-6 py-2 rounded-lg font-semibold bg-panel border border-gray-800 text-texto hover:border-viper transition-colors'
 
@@ -24,7 +24,7 @@ function Categoria({ categoria, puntos, lista }) {
     <section className="bg-panel border border-gray-800 rounded-2xl px-6 py-5" aria-label="Categoría técnica">
       <p className="font-semibold">Categoría técnica: {categoria.nombre}</p>
       <p className="text-sm text-texto-suave mt-1">
-        {maximo >= SIN_TOPE ? `Rango de puntos: ${FORMATO.format(minimo)} o más` : `Rango de puntos: ${FORMATO.format(minimo)} – ${FORMATO.format(maximo)}`}
+        {maximo >= SIN_TOPE ? `Rango de puntos: ${numero(minimo)} o más` : `Rango de puntos: ${numero(minimo)} – ${numero(maximo)}`}
       </p>
       {destino ? (
         <div className="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4 mt-3">
@@ -39,7 +39,7 @@ function Categoria({ categoria, puntos, lista }) {
             <div className="h-full rounded-full bg-viper" style={{ width: `${progreso}%` }} />
           </div>
           <p className="text-sm text-texto-suave whitespace-nowrap">
-            {FORMATO.format(Math.max(0, destino - puntos))} pts para {siguiente ? siguiente.nombre : 'la categoría siguiente'}
+            {numero(Math.max(0, destino - puntos))} pts para {siguiente ? siguiente.nombre : 'la categoría siguiente'}
           </p>
         </div>
       ) : (
@@ -141,7 +141,7 @@ export default function DetalleJugadorRanking() {
             </div>
             <div>
               <dt className="text-xs font-bold uppercase tracking-wide text-texto-suave">Puntos totales</dt>
-              <dd className="font-outfit text-3xl font-bold tabular-nums text-viper">{FORMATO.format(datos.puntosTotales)}</dd>
+              <dd className="font-outfit text-3xl font-bold tabular-nums text-viper">{numero(datos.puntosTotales)}</dd>
             </div>
           </dl>
         </section>

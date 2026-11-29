@@ -1,4 +1,5 @@
 import { ETIQUETA_METODO_PAGO } from '../socios/socios'
+import { conDosDecimales } from '../../../shared/utils/formato'
 
 // Helpers de la sección Caja (movimientos y cierre).
 
@@ -31,10 +32,9 @@ export const OPCIONES_METODO_PAGO = [
 ]
 
 const ZONA = 'America/Argentina/Cordoba'
-const FORMATO_IMPORTE = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
 
 // 1500 → '$ 1.500,00'
-export const importe = (valor) => `$ ${FORMATO_IMPORTE.format(valor)}`
+export const importe = (valor) => `$ ${conDosDecimales(valor)}`
 
 // Con signo según el tipo: ingreso '+ $ 1.500,00', egreso '− $ 500,00'
 export const importeConSigno = (movimiento) => `${movimiento.tipo === 'INGRESO' ? '+' : '−'} ${importe(movimiento.monto)}`

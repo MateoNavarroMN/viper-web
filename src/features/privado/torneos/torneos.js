@@ -1,3 +1,5 @@
+import { conDosDecimales, numero } from '../../../shared/utils/formato'
+
 // Textos y formatos de los torneos que comparten las pantallas de gestión y del portal.
 
 export const ETIQUETA_DISCIPLINA = { TENIS: 'Tenis', PADEL: 'Pádel' }
@@ -29,8 +31,7 @@ export const fechaHora = (iso) => {
 
 export const rangoFechas = (inicio, fin) => (inicio === fin ? fechaCorta(inicio) : `${fechaCorta(inicio)} – ${fechaCorta(fin)}`)
 
-const FORMATO_PRECIO = new Intl.NumberFormat('es-AR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })
-export const precio = (valor) => (valor > 0 ? `$ ${FORMATO_PRECIO.format(valor)}` : 'Sin cargo')
+export const precio = (valor) => (valor > 0 ? `$ ${conDosDecimales(valor)}` : 'Sin cargo')
 
 // Para buscar sin importar mayúsculas ni tildes ("padel" encuentra "Pádel")
 export const normalizar = (texto) => texto.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase().trim()
@@ -51,11 +52,10 @@ export const leerPrecio = (texto) => {
 }
 
 // 8000 → '8.000,00' ; 8000.5 → '8.000,50' (siempre dos decimales)
-export const escribirPrecio = (numero) => FORMATO_PRECIO.format(numero)
+export const escribirPrecio = (numero) => conDosDecimales(numero)
 
 // 1840 → '1.840 pts'
-const FORMATO_PUNTOS = new Intl.NumberFormat('es-AR')
-export const puntosTexto = (puntos) => `${FORMATO_PUNTOS.format(puntos)} pts`
+export const puntosTexto = (puntos) => `${numero(puntos)} pts`
 
 // 'Juan Pérez' o, en Pádel, 'Juan Pérez / Luis Ríos' (la pareja de una inscripción)
 export const nombrePareja = (inscripcion) =>

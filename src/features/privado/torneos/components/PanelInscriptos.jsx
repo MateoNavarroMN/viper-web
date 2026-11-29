@@ -10,6 +10,7 @@ import { useToast } from '../../../../shared/hooks/useToast'
 import { fechaCompleta, fechaHora, normalizar } from '../torneos'
 import CobroInscripcion from './CobroInscripcion'
 import DetalleInscripcion from './DetalleInscripcion'
+import IconoBuscar, { LUPA_EN_CAMPO } from '../../../../shared/components/IconoBuscar'
 
 // Filtro por estado. Se aplica acá porque un torneo tiene como mucho 128 inscripciones.
 const FILTROS = [
@@ -212,10 +213,7 @@ export default function PanelInscriptos({ torneoId, puedeCobrar, precioInscripci
         <>
           <div className="flex flex-col sm:flex-row gap-3 sm:items-center">
             <div className="relative flex-1 sm:max-w-md">
-              <svg className="absolute left-4 top-1/2 -translate-y-1/2 text-texto-suave pointer-events-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="m21 21-4.3-4.3" />
-              </svg>
+              <IconoBuscar className={LUPA_EN_CAMPO} />
               <input
                 type="search"
                 aria-label="Buscar por nombre o DNI"

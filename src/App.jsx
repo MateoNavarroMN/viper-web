@@ -67,7 +67,6 @@ import Inicio from './features/privado/portal/views/Inicio'
 import Novedades from './features/privado/portal/views/Novedades'
 import TiendaJugador from './features/privado/tiendaJugador/views/TiendaJugador'
 
-import DemoUI from './features/privado/demo/views/DemoUI'
 import AppLayout from './features/privado/layout/AppLayout'
 import { PANTALLAS } from './features/privado/layout/navegacion'
 
@@ -191,9 +190,6 @@ function App() {
           </Route>
         </Route>
       </Route>
-
-      {/* Página de prueba de componentes (se borra más adelante) */}
-      <Route path="demo-ui" element={<DemoUI />} />
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
