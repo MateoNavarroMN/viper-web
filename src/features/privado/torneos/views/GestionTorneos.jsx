@@ -14,6 +14,7 @@ import { ESTADOS } from '../../../../shared/utils/estados'
 import ConfirmarAccionTorneo from '../components/ConfirmarAccionTorneo'
 import MenuAcciones from '../components/MenuAcciones'
 import { ETIQUETA_DISCIPLINA, ETIQUETA_FORMATO, VISTAS, normalizar, precio, rangoFechas } from '../torneos'
+import IconoBuscar, { LUPA_EN_CAMPO } from '../../../../shared/components/IconoBuscar'
 
 const TAMANIO = 10
 const RUTA = '/gestion/torneos'
@@ -245,10 +246,7 @@ export default function GestionTorneos() {
 
       <div className="flex gap-3 lg:items-center">
         <div className="relative flex-1 lg:max-w-md">
-          <svg className="absolute left-4 top-1/2 -translate-y-1/2 text-texto-suave pointer-events-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
+          <IconoBuscar className={LUPA_EN_CAMPO} />
           <input
             type="search"
             aria-label="Buscar por nombre"

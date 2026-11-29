@@ -1,3 +1,5 @@
+import { numero } from '../../../shared/utils/formato'
+
 // Reglas de puntuación (CU 4.3 · RF-17): cuántos puntos da cada instancia de un torneo, por disciplina.
 // La API (GET /reglas-puntuacion?disciplina=) devuelve, en orden, la regla que rige hoy de cada instancia:
 // { instancia, puntos, vigenteDesde }. Una instancia sin ninguna regla viene con puntos y vigenteDesde en null.
@@ -28,13 +30,12 @@ export const nombreInstancia = (instancia) => {
   return texto.charAt(0).toUpperCase() + texto.slice(1)
 }
 
-const FORMATO = new Intl.NumberFormat('es-AR')
 
 // 120 → '120 puntos' · 1 → '1 punto'
-export const puntosLargo = (puntos) => `${FORMATO.format(puntos)} ${puntos === 1 ? 'punto' : 'puntos'}`
+export const puntosLargo = (puntos) => `${numero(puntos)} ${puntos === 1 ? 'punto' : 'puntos'}`
 
 // 120 → '120 pts'
-export const puntosCorto = (puntos) => `${FORMATO.format(puntos)} pts`
+export const puntosCorto = (puntos) => `${numero(puntos)} pts`
 
 // '2026-11-05' → '05/11/2026'
 export const fechaCorta = (texto) => texto.slice(0, 10).split('-').reverse().join('/')
@@ -47,6 +48,6 @@ export const validarPuntos = (texto) => {
   const valor = texto.trim()
   if (valor === '') return 'Campo obligatorio'
   if (!/^\d+$/.test(valor)) return 'Ingresá un entero mayor o igual a cero'
-  if (Number(valor) > MAXIMO_PUNTOS) return `El máximo es ${FORMATO.format(MAXIMO_PUNTOS)} puntos`
+  if (Number(valor) > MAXIMO_PUNTOS) return `El máximo es ${numero(MAXIMO_PUNTOS)} puntos`
   return ''
 }

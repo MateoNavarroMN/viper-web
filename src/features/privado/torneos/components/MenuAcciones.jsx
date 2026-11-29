@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useCierreFlotante } from '../../../../shared/hooks/useCierreFlotante'
 
 // Botón ⋮ con un menú desplegable. items: [{ texto, to?, onClick?, peligro?, deshabilitado? }].
 // Un item `deshabilitado` es solo un aviso (por ejemplo «Torneo bloqueado»): no se puede elegir.
@@ -10,24 +11,7 @@ export default function MenuAcciones({ etiqueta, items }) {
   const contenedor = useRef(null)
   const boton = useRef(null)
 
-  useEffect(() => {
-    if (!abierto) return undefined
-    const alTocarAfuera = (evento) => {
-      if (!contenedor.current?.contains(evento.target)) setAbierto(false)
-    }
-    const alTeclear = (evento) => {
-      if (evento.key === 'Escape') {
-        setAbierto(false)
-        boton.current?.focus()
-      }
-    }
-    document.addEventListener('mousedown', alTocarAfuera)
-    document.addEventListener('keydown', alTeclear)
-    return () => {
-      document.removeEventListener('mousedown', alTocarAfuera)
-      document.removeEventListener('keydown', alTeclear)
-    }
-  }, [abierto])
+  useCierreFlotante(abierto, contenedor, () => setAbierto(false), () => boton.current?.focus())
 
   if (items.length === 0) return null
 

@@ -1,7 +1,7 @@
 import Badge from '../../../../shared/components/Badge'
 import { nombreInstancia } from '../reglas'
+import { numero } from '../../../../shared/utils/formato'
 
-const FORMATO = new Intl.NumberFormat('es-AR')
 
 // '2026-11-05T15:00:00.000Z' → '05/11/2026' (hora de Córdoba). Un movimiento sin fecha (puntos de partida) → '—'.
 const fecha = (iso) =>
@@ -20,7 +20,7 @@ const origen = (movimiento) => {
   return { principal: movimiento.partido.torneo.nombre, detalle: rivales ? `vs ${rivales}` : '' }
 }
 
-const puntos = (movimiento) => `${movimiento.puntos > 0 ? '+' : ''}${FORMATO.format(movimiento.puntos)}`
+const puntos = (movimiento) => `${movimiento.puntos > 0 ? '+' : ''}${numero(movimiento.puntos)}`
 
 const clasePuntos = (movimiento) =>
   movimiento.revertido ? 'line-through text-texto-suave' : movimiento.puntos < 0 ? 'text-error' : 'text-viper'

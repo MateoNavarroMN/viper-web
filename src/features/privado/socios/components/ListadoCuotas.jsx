@@ -22,6 +22,7 @@ import {
 import GenerarCuotas from './GenerarCuotas'
 import RegistrarPago from './RegistrarPago'
 import SinResultadosCuotas from './SinResultadosCuotas'
+import IconoBuscar, { LUPA_EN_CAMPO } from '../../../../shared/components/IconoBuscar'
 
 const TAMANIO = 10
 const ESPERA_BUSQUEDA = 350 // ms sin tipear antes de buscar (debounce)
@@ -208,10 +209,7 @@ export default function ListadoCuotas() {
     <div className="flex flex-col gap-6">
       <div className="flex flex-col xl:flex-row gap-3 xl:items-center">
         <div className="relative flex-1 xl:max-w-xs">
-          <svg className="absolute left-4 top-1/2 -translate-y-1/2 text-texto-suave pointer-events-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
+          <IconoBuscar className={LUPA_EN_CAMPO} />
           <input
             type="search"
             aria-label="Buscar por socio o DNI"

@@ -1,11 +1,11 @@
 import { ETIQUETA_INSTANCIA, fechaCompleta } from '../torneos/torneos'
+import { numero } from '../../../shared/utils/formato'
 
 // Portal del Jugador (CU 6.4). Textos y ayudas de los bloques del panel de inicio.
 
 export const TEXTO_DISCIPLINA = { TENIS: 'Tenis', PADEL: 'Pádel' }
 
-const FORMATO_PUNTOS = new Intl.NumberFormat('es-AR')
-export const escribirPuntos = (n) => FORMATO_PUNTOS.format(n)
+export const escribirPuntos = (n) => numero(n)
 
 // Hace cuánto se publicó un comunicado: «Hace 12 min», «Hace 2 h», «Ayer», «Hace 3 días» y, pasado un mes, la fecha
 export const haceCuanto = (iso, ahora = Date.now()) => {

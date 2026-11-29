@@ -12,6 +12,7 @@ import { dniConPuntos } from '../../../../shared/utils/dni'
 import { ETIQUETA_DISCIPLINA, fechaCompleta } from '../../torneos/torneos'
 import { OPCIONES_ESTADO_CONTRATO, horarioDelContrato } from '../reservas'
 import { useAlquileresFijos } from '../useAlquileresFijos'
+import IconoBuscar, { LUPA_EN_CAMPO } from '../../../../shared/components/IconoBuscar'
 
 const ESPERA_BUSQUEDA = 350 // ms sin tipear antes de buscar
 const COLUMNAS = 'md:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1.3fr)_8.5rem]'
@@ -131,10 +132,7 @@ export default function AlquileresFijos() {
 
       <div className="flex flex-col lg:flex-row gap-3 lg:items-center">
         <div className="relative flex-1 lg:max-w-md">
-          <svg className="absolute left-4 top-1/2 -translate-y-1/2 text-texto-suave pointer-events-none" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="7" />
-            <path d="m21 21-4.3-4.3" />
-          </svg>
+          <IconoBuscar className={LUPA_EN_CAMPO} />
           <input
             type="search"
             aria-label="Buscar por cliente o cancha"
