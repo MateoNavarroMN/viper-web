@@ -40,7 +40,7 @@ export function Tabla({ zona, unidad }) {
               <span className={`block break-words sm:truncate ${fila.clasificado ? 'font-semibold' : ''}`} title={nombreCorto(fila.participante)}>
                 {nombreCorto(fila.participante)}
               </span>
-              {fila.clasificado && <span className="block text-[11px] font-semibold text-viper">Clasifica</span>}
+              {fila.clasificado && <span className="block text-xs font-semibold text-viper">Clasifica</span>}
             </span>
             <span role="cell" className={`${OCULTA_EN_CELULAR} text-center tabular-nums ${sinNada(fila.partidosGanados + fila.partidosPerdidos)}`}>
               {fila.partidosGanados + fila.partidosPerdidos}

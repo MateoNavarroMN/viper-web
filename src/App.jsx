@@ -1,77 +1,82 @@
+import { lazy, Suspense } from 'react'
 import { Routes, Route, Navigate } from 'react-router-dom'
 import PublicLayout from './features/public/components/PublicLayout'
 import Landing from './features/public/views/Landing'
-import ReservasInfo from './features/public/views/ReservasInfo'
-import TorneosInfo from './features/public/views/TorneosInfo'
-import RankingInfo from './features/public/views/RankingInfo'
-import TiendaInfo from './features/public/views/TiendaInfo'
 
 import Login from './features/privado/auth/views/Login'
-import Registro from './features/privado/auth/views/Registro'
 import RequireAuth from './features/privado/auth/components/RequireAuth'
 import RequireRol from './features/privado/auth/components/RequireRol'
-import MiPerfil from './features/privado/perfil/views/MiPerfil'
-import EditarPerfil from './features/privado/perfil/views/EditarPerfil'
-import CanchasYTarifas from './features/privado/canchas/views/CanchasYTarifas'
-import EditarCancha from './features/privado/canchas/views/EditarCancha'
-import NuevaCancha from './features/privado/canchas/views/NuevaCancha'
-import Dashboard from './features/privado/dashboard/views/Dashboard'
-import ExportarReporte from './features/privado/reportes/views/ExportarReporte'
-import ListadoUsuarios from './features/privado/usuarios/views/ListadoUsuarios'
-import NuevoPersonal from './features/privado/usuarios/views/NuevoPersonal'
-import DetalleUsuario from './features/privado/usuarios/views/DetalleUsuario'
-import GestionTorneos from './features/privado/torneos/views/GestionTorneos'
-import TorneosJugador from './features/privado/torneos/views/TorneosJugador'
-import Reservas from './features/privado/reservas/views/Reservas'
-import NuevaReserva from './features/privado/reservas/views/NuevaReserva'
-import PagarReserva from './features/privado/reservas/views/PagarReserva'
-import PagarInscripcion from './features/privado/torneos/views/PagarInscripcion'
-import PagarCuota from './features/privado/perfil/views/PagarCuota'
-import ResultadoPago from './features/privado/pagos/views/ResultadoPago'
-import ReservasClub from './features/privado/reservas/views/ReservasClub'
-import NuevoTurnoDirecto from './features/privado/reservas/views/NuevoTurnoDirecto'
-import AlquileresFijos from './features/privado/reservas/views/AlquileresFijos'
-import NuevoAlquilerFijo from './features/privado/reservas/views/NuevoAlquilerFijo'
-import DetalleAlquilerFijo from './features/privado/reservas/views/DetalleAlquilerFijo'
-import Calendario from './features/privado/calendario/views/Calendario'
-import Inscripciones from './features/privado/torneos/views/Inscripciones'
-import InscriptosTorneo from './features/privado/torneos/views/InscriptosTorneo'
-import FormularioTorneo from './features/privado/torneos/views/FormularioTorneo'
-import FichaTorneo from './features/privado/torneos/views/FichaTorneo'
-import CabezasDeSerie from './features/privado/torneos/views/CabezasDeSerie'
-import GenerarCuadro from './features/privado/torneos/views/GenerarCuadro'
-import ArchivarTorneo from './features/privado/torneos/views/ArchivarTorneo'
-import GenerarFaseEliminatoria from './features/privado/torneos/views/GenerarFaseEliminatoria'
-import ProgramarPartido from './features/privado/torneos/views/ProgramarPartido'
-import CargarResultado from './features/privado/torneos/views/CargarResultado'
-import RegistrarWO from './features/privado/torneos/views/RegistrarWO'
-import FichaTorneoJugador from './features/privado/torneos/views/FichaTorneoJugador'
-import InscripcionTorneo from './features/privado/torneos/views/InscripcionTorneo'
-import RankingJugador from './features/privado/ranking/views/RankingJugador'
-import DetalleJugadorRanking from './features/privado/ranking/views/DetalleJugadorRanking'
-import ReglasPuntuacion from './features/privado/ranking/views/ReglasPuntuacion'
-import ModificarRegla from './features/privado/ranking/views/ModificarRegla'
-import Comunicados from './features/privado/comunicados/views/Comunicados'
-import DetalleComunicado from './features/privado/comunicados/views/DetalleComunicado'
-import EditarComunicado from './features/privado/comunicados/views/EditarComunicado'
-import NuevoComunicado from './features/privado/comunicados/views/NuevoComunicado'
-import Socios from './features/privado/socios/views/Socios'
-import RegistrarSocio from './features/privado/socios/views/RegistrarSocio'
-import DetalleSocio from './features/privado/socios/views/DetalleSocio'
-import Tienda from './features/privado/tienda/views/Tienda'
-import Caja from './features/privado/caja/views/Caja'
-import NuevoProducto from './features/privado/tienda/views/NuevoProducto'
-import EditarProducto from './features/privado/tienda/views/EditarProducto'
-import DetalleProducto from './features/privado/tiendaJugador/views/DetalleProducto'
-import Inicio from './features/privado/portal/views/Inicio'
-import Novedades from './features/privado/portal/views/Novedades'
-import TiendaJugador from './features/privado/tiendaJugador/views/TiendaJugador'
 
 import AppLayout from './features/privado/layout/AppLayout'
 import { PANTALLAS } from './features/privado/layout/navegacion'
+import Cargando from './shared/components/Cargando'
+
+// Cada pantalla se baja recién cuando se entra a ella: quien abre la landing no descarga el panel privado.
+const ReservasInfo = lazy(() => import('./features/public/views/ReservasInfo'))
+const TorneosInfo = lazy(() => import('./features/public/views/TorneosInfo'))
+const RankingInfo = lazy(() => import('./features/public/views/RankingInfo'))
+const TiendaInfo = lazy(() => import('./features/public/views/TiendaInfo'))
+const Registro = lazy(() => import('./features/privado/auth/views/Registro'))
+const MiPerfil = lazy(() => import('./features/privado/perfil/views/MiPerfil'))
+const EditarPerfil = lazy(() => import('./features/privado/perfil/views/EditarPerfil'))
+const CanchasYTarifas = lazy(() => import('./features/privado/canchas/views/CanchasYTarifas'))
+const EditarCancha = lazy(() => import('./features/privado/canchas/views/EditarCancha'))
+const NuevaCancha = lazy(() => import('./features/privado/canchas/views/NuevaCancha'))
+const Dashboard = lazy(() => import('./features/privado/dashboard/views/Dashboard'))
+const ExportarReporte = lazy(() => import('./features/privado/reportes/views/ExportarReporte'))
+const ListadoUsuarios = lazy(() => import('./features/privado/usuarios/views/ListadoUsuarios'))
+const NuevoPersonal = lazy(() => import('./features/privado/usuarios/views/NuevoPersonal'))
+const DetalleUsuario = lazy(() => import('./features/privado/usuarios/views/DetalleUsuario'))
+const GestionTorneos = lazy(() => import('./features/privado/torneos/views/GestionTorneos'))
+const TorneosJugador = lazy(() => import('./features/privado/torneos/views/TorneosJugador'))
+const Reservas = lazy(() => import('./features/privado/reservas/views/Reservas'))
+const NuevaReserva = lazy(() => import('./features/privado/reservas/views/NuevaReserva'))
+const PagarReserva = lazy(() => import('./features/privado/reservas/views/PagarReserva'))
+const PagarInscripcion = lazy(() => import('./features/privado/torneos/views/PagarInscripcion'))
+const PagarCuota = lazy(() => import('./features/privado/perfil/views/PagarCuota'))
+const ResultadoPago = lazy(() => import('./features/privado/pagos/views/ResultadoPago'))
+const ReservasClub = lazy(() => import('./features/privado/reservas/views/ReservasClub'))
+const NuevoTurnoDirecto = lazy(() => import('./features/privado/reservas/views/NuevoTurnoDirecto'))
+const AlquileresFijos = lazy(() => import('./features/privado/reservas/views/AlquileresFijos'))
+const NuevoAlquilerFijo = lazy(() => import('./features/privado/reservas/views/NuevoAlquilerFijo'))
+const DetalleAlquilerFijo = lazy(() => import('./features/privado/reservas/views/DetalleAlquilerFijo'))
+const Calendario = lazy(() => import('./features/privado/calendario/views/Calendario'))
+const Inscripciones = lazy(() => import('./features/privado/torneos/views/Inscripciones'))
+const InscriptosTorneo = lazy(() => import('./features/privado/torneos/views/InscriptosTorneo'))
+const FormularioTorneo = lazy(() => import('./features/privado/torneos/views/FormularioTorneo'))
+const FichaTorneo = lazy(() => import('./features/privado/torneos/views/FichaTorneo'))
+const CabezasDeSerie = lazy(() => import('./features/privado/torneos/views/CabezasDeSerie'))
+const GenerarCuadro = lazy(() => import('./features/privado/torneos/views/GenerarCuadro'))
+const ArchivarTorneo = lazy(() => import('./features/privado/torneos/views/ArchivarTorneo'))
+const GenerarFaseEliminatoria = lazy(() => import('./features/privado/torneos/views/GenerarFaseEliminatoria'))
+const ProgramarPartido = lazy(() => import('./features/privado/torneos/views/ProgramarPartido'))
+const CargarResultado = lazy(() => import('./features/privado/torneos/views/CargarResultado'))
+const RegistrarWO = lazy(() => import('./features/privado/torneos/views/RegistrarWO'))
+const FichaTorneoJugador = lazy(() => import('./features/privado/torneos/views/FichaTorneoJugador'))
+const InscripcionTorneo = lazy(() => import('./features/privado/torneos/views/InscripcionTorneo'))
+const RankingJugador = lazy(() => import('./features/privado/ranking/views/RankingJugador'))
+const DetalleJugadorRanking = lazy(() => import('./features/privado/ranking/views/DetalleJugadorRanking'))
+const ReglasPuntuacion = lazy(() => import('./features/privado/ranking/views/ReglasPuntuacion'))
+const ModificarRegla = lazy(() => import('./features/privado/ranking/views/ModificarRegla'))
+const Comunicados = lazy(() => import('./features/privado/comunicados/views/Comunicados'))
+const DetalleComunicado = lazy(() => import('./features/privado/comunicados/views/DetalleComunicado'))
+const EditarComunicado = lazy(() => import('./features/privado/comunicados/views/EditarComunicado'))
+const NuevoComunicado = lazy(() => import('./features/privado/comunicados/views/NuevoComunicado'))
+const Socios = lazy(() => import('./features/privado/socios/views/Socios'))
+const RegistrarSocio = lazy(() => import('./features/privado/socios/views/RegistrarSocio'))
+const DetalleSocio = lazy(() => import('./features/privado/socios/views/DetalleSocio'))
+const Tienda = lazy(() => import('./features/privado/tienda/views/Tienda'))
+const Caja = lazy(() => import('./features/privado/caja/views/Caja'))
+const NuevoProducto = lazy(() => import('./features/privado/tienda/views/NuevoProducto'))
+const EditarProducto = lazy(() => import('./features/privado/tienda/views/EditarProducto'))
+const DetalleProducto = lazy(() => import('./features/privado/tiendaJugador/views/DetalleProducto'))
+const Inicio = lazy(() => import('./features/privado/portal/views/Inicio'))
+const Novedades = lazy(() => import('./features/privado/portal/views/Novedades'))
+const TiendaJugador = lazy(() => import('./features/privado/tiendaJugador/views/TiendaJugador'))
 
 function App() {
   return (
+    <Suspense fallback={<Cargando />}>
     <Routes>
       <Route element={<PublicLayout />}>
         <Route index element={<Landing />} />
@@ -193,6 +198,7 @@ function App() {
 
       <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
+    </Suspense>
   )
 }
 

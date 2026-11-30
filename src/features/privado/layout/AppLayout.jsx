@@ -1,6 +1,7 @@
-import { useCallback, useEffect, useRef, useState } from 'react'
+import { Suspense, useCallback, useEffect, useRef, useState } from 'react'
 import { Link, Outlet, useLocation } from 'react-router-dom'
 import Avatar from '../../../shared/components/Avatar'
+import Cargando from '../../../shared/components/Cargando'
 import Logo from '../../../shared/components/Logo'
 import { rutaInicio } from '../auth/rutaInicio'
 import { useAuth } from '../auth/useAuth'
@@ -197,7 +198,9 @@ export default function AppLayout() {
         </header>
 
         <main id="contenido" tabIndex={-1} className="flex-1 px-4 sm:px-8 py-8 focus:outline-none">
-          <Outlet />
+          <Suspense fallback={<Cargando />}>
+            <Outlet />
+          </Suspense>
         </main>
       </div>
     </div>
