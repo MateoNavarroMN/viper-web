@@ -43,7 +43,7 @@ function BotonMes({ derecha, etiqueta, onClick }) {
       type="button"
       aria-label={etiqueta}
       onClick={onClick}
-      className="grid place-items-center size-9 rounded-lg bg-fondo border border-gray-800 text-texto-suave hover:text-viper hover:border-viper transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-viper"
+      className="grid place-items-center size-10 rounded-lg bg-fondo border border-gray-800 text-texto-suave hover:text-viper hover:border-viper transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-viper"
     >
       <Flecha derecha={derecha} />
     </button>
@@ -85,7 +85,7 @@ function Dia({ dia, mes, elegido, torneos, partidos, colores, onElegir }) {
         </span>
       )}
       {partidos.length > 0 && (
-        <span aria-hidden="true" className="self-start rounded-full bg-fondo px-1.5 text-[11px] tabular-nums text-viper">
+        <span aria-hidden="true" className="self-start rounded-full bg-fondo px-1.5 text-xs tabular-nums text-viper">
           {partidos.length}<span className="max-xl:hidden"> {partidos.length === 1 ? 'partido' : 'partidos'}</span>
         </span>
       )}
@@ -259,7 +259,7 @@ export default function Calendario() {
                 <button
                   type="button"
                   onClick={() => irAlMes(mesDe(hoyTexto), hoyTexto)}
-                  className="h-9 px-3 rounded-lg bg-fondo border border-gray-800 text-sm font-semibold hover:text-viper hover:border-viper transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-viper"
+                  className="h-10 px-3 rounded-lg bg-fondo border border-gray-800 text-sm font-semibold hover:text-viper hover:border-viper transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-viper"
                 >
                   Hoy
                 </button>

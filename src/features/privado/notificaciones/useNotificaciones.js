@@ -20,7 +20,8 @@ export function useNotificaciones() {
   useEffect(() => {
     // La primera consulta va aparte para no actualizar el estado de forma síncrona dentro del efecto
     const primera = setTimeout(refrescar, 0)
-    const cada = setInterval(refrescar, CADA_MS)
+    // Con la pestaña oculta no se consulta (al volver se refresca solo)
+    const cada = setInterval(() => document.visibilityState === 'visible' && refrescar(), CADA_MS)
     const alVolver = () => document.visibilityState === 'visible' && refrescar()
     document.addEventListener('visibilitychange', alVolver)
     return () => {

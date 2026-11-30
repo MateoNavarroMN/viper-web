@@ -13,13 +13,30 @@ export default function Modal({ abierto, titulo, onCerrar, posicion = 'centro', 
 
   useEffect(() => {
     if (!abierto) return
-    const alTeclear = (e) => e.key === 'Escape' && cerrarRef.current?.()
+    const previo = document.activeElement // para devolverle el foco al cerrar
+    const alTeclear = (e) => {
+      if (e.key === 'Escape') return cerrarRef.current?.()
+      if (e.key !== 'Tab' || !panel.current) return
+      // El foco da la vuelta dentro de la ventana: no se escapa a la pantalla de atrás
+      const foco = panel.current.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
+      if (foco.length === 0) return e.preventDefault()
+      const primero = foco[0]
+      const ultimo = foco[foco.length - 1]
+      if (e.shiftKey && (document.activeElement === primero || document.activeElement === panel.current)) {
+        e.preventDefault()
+        ultimo.focus()
+      } else if (!e.shiftKey && document.activeElement === ultimo) {
+        e.preventDefault()
+        primero.focus()
+      }
+    }
     document.addEventListener('keydown', alTeclear)
     document.body.style.overflow = 'hidden'
     panel.current?.focus()
     return () => {
       document.removeEventListener('keydown', alTeclear)
       document.body.style.overflow = ''
+      if (previo instanceof HTMLElement) previo.focus()
     }
   }, [abierto])
 

@@ -16,7 +16,7 @@ import IconoBuscar, { LUPA_EN_CAMPO } from '../../../../shared/components/IconoB
 const RUTA = '/gestion/comunicados'
 const TAMANIO = 10
 const ESPERA_BUSQUEDA = 350 // ms sin tipear antes de buscar (debounce)
-const COLUMNAS = 'md:grid-cols-[minmax(0,1fr)_7rem_7rem_11rem_9.5rem_2.5rem]'
+const COLUMNAS = 'xl:grid-cols-[minmax(0,1fr)_7rem_7rem_11rem_9.5rem_2.5rem]'
 
 // Menú ⋮ de un comunicado según su estado: un borrador se edita o se publica; uno publicado se retira; uno retirado solo se consulta.
 function Acciones({ comunicado, alPublicar, alRetirar }) {
@@ -36,23 +36,23 @@ function Acciones({ comunicado, alPublicar, alRetirar }) {
 // Fila del listado. En el celular los datos van en una tarjeta: título, insignias y debajo autor y fecha.
 function FilaComunicado({ comunicado, alPublicar, alRetirar }) {
   return (
-    <li className={`grid grid-cols-[minmax(0,1fr)_auto] ${COLUMNAS} items-center gap-x-4 gap-y-2 bg-panel border border-gray-800 rounded-xl px-4 md:px-6 py-3`}>
+    <li className={`grid grid-cols-[minmax(0,1fr)_auto] ${COLUMNAS} items-center gap-x-4 gap-y-2 bg-panel border border-gray-800 rounded-xl px-4 xl:px-6 py-3`}>
       <Link to={`${RUTA}/${comunicado.id}`} className="text-sm font-semibold break-words min-w-0 hover:text-viper transition-colors">
         {comunicado.titulo}
       </Link>
-      <div className="md:order-last row-start-1 col-start-2 md:row-auto md:col-auto">
+      <div className="xl:order-last row-start-1 col-start-2 xl:row-auto xl:col-auto">
         <Acciones comunicado={comunicado} alPublicar={alPublicar} alRetirar={alRetirar} />
       </div>
-      <div className="flex flex-wrap gap-2 col-span-2 md:contents">
+      <div className="flex flex-wrap gap-2 col-span-2 xl:contents">
         <div><EstadoBadge tipo="alcanceComunicado" estado={comunicado.alcance} /></div>
         <div><EstadoBadge tipo="comunicado" estado={comunicado.estado} /></div>
       </div>
-      <p className="col-span-2 md:col-auto text-xs md:text-sm text-texto-suave md:text-texto truncate">
-        <span className="md:hidden">Autor: </span>
+      <p className="col-span-2 xl:col-auto text-xs xl:text-sm text-texto-suave xl:text-texto truncate">
+        <span className="xl:hidden">Autor: </span>
         {nombreDelAutor(comunicado.autor)}
       </p>
-      <p className="col-span-2 md:col-auto text-xs md:text-sm text-texto-suave md:text-texto tabular-nums">
-        <span className="md:hidden">Publicación: </span>
+      <p className="col-span-2 xl:col-auto text-xs xl:text-sm text-texto-suave xl:text-texto tabular-nums">
+        <span className="xl:hidden">Publicación: </span>
         {fechaYHora(comunicado.fechaPublicacion)}
       </p>
     </li>
@@ -188,7 +188,7 @@ export default function Comunicados() {
       ) : (
         <div className={`flex flex-col gap-3 transition-opacity ${cargando ? 'opacity-60' : ''}`} aria-busy={cargando}>
           <Paginacion posicion="arriba" pagina={pagina} totalPaginas={datos.totalPaginas} onCambiar={(n) => actualizar({ pagina: String(n) })} />
-          <div className={`hidden md:grid ${COLUMNAS} gap-x-4 px-6 text-xs font-bold uppercase tracking-wide text-texto-suave`}>
+          <div className={`hidden xl:grid ${COLUMNAS} gap-x-4 px-6 text-xs font-bold uppercase tracking-wide text-texto-suave`}>
             <span>Título</span>
             <span>Alcance</span>
             <span>Estado</span>

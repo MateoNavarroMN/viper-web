@@ -11,19 +11,19 @@ export default function BloquePortal({ titulo, enlace, estado, vacio = null, chi
   const { cargando, error, reintentar } = estado
   return (
     <section aria-label={titulo} className="bg-panel border border-gray-800 rounded-2xl overflow-hidden min-w-0">
-      <header className="flex items-center justify-between gap-3 px-5 py-4 border-b border-gray-800">
-        <h2 className="font-outfit text-base font-bold">{titulo}</h2>
+      <header className="flex items-center justify-between gap-3 px-5 pt-5">
+        <h2 className="font-outfit text-xs font-bold uppercase tracking-wide text-texto-suave">{titulo}</h2>
         {enlace && !cargando && !error && (
           <Link to={enlace.to} className="text-sm font-semibold text-viper hover:underline shrink-0">
             {enlace.texto}
           </Link>
         )}
       </header>
-      <div className="p-4">
+      <div className="p-5 pt-4">
         {cargando ? (
           <Cargando texto={`Cargando ${titulo.toLowerCase()}`} filas={3} />
         ) : error ? (
-          <div role="alert" className="bg-fondo border border-gray-800 rounded-xl px-4 py-3 flex items-center gap-3">
+          <div role="alert" className="bg-fondo rounded-xl px-4 py-3 flex items-center gap-3">
             <svg className="shrink-0 text-error" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
               <path d="M12 8v4m0 4h.01M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0z" />
             </svg>

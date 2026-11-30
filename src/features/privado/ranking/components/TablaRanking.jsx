@@ -66,7 +66,7 @@ export default function TablaRanking({ filas, jugadorId, disciplina }) {
               </div>
               <span className="shrink-0 text-right font-outfit font-bold tabular-nums">
                 {fila.puntos}
-                <span className="block text-[11px] font-normal text-texto-suave">pts</span>
+                <span className="block text-xs font-normal text-texto-suave">pts</span>
               </span>
             </li>
           )

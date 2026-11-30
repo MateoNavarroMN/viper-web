@@ -136,3 +136,24 @@ a {
     display: none;
   }
 }
+
+/* Movimiento reducido: quien lo pide en su sistema no ve transiciones ni animaciones largas */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* En el celular los campos van en 16 px: así iOS no hace zoom solo al tocarlos y se puede permitir el zoom de la página */
+@media (max-width: 767px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
